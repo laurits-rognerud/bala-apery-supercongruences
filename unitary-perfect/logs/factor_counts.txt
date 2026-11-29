@@ -1,0 +1,11 @@
+ 1 odd bases:       1 nodes,    1 last-pair searches, [(2, 3)]
+ 2 odd bases:       3 nodes,    2 last-pair searches, [(2, 5, 9), (3, 4, 5)]
+ 3 odd bases:       5 nodes,    2 last-pair searches, []
+ 4 odd bases:       6 nodes,    1 last-pair searches, [(3, 5, 7, 13, 64)]
+ 5 odd bases:      11 nodes,    2 last-pair searches, []
+ 6 odd bases:      31 nodes,   13 last-pair searches, []
+ 7 odd bases:     126 nodes,   69 last-pair searches, []
+ 8 odd bases:     721 nodes,  131 last-pair searches, []
+ 9 odd bases:    8771 nodes,  325 last-pair searches, []
+10 odd bases:  228237 nodes,  876 last-pair searches, []
+The separate eleven-base positive control recovered the fifth example.

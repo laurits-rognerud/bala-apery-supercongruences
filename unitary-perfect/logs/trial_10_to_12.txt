@@ -1,0 +1,45 @@
+solution 2^1 * 3^1
+solution 2^1 * 3^2 * 5^1
+a=1 nodes=43 prime-bases=136
+solution 2^2 * 3^1 * 5^1
+a=2 nodes=42 prime-bases=136
+a=3 nodes=1 prime-bases=136
+a=4 nodes=1 prime-bases=136
+a=5 nodes=1 prime-bases=136
+solution 2^6 * 3^1 * 5^1 * 7^1 * 13^1
+a=6 nodes=60 prime-bases=143
+a=7 nodes=35 prime-bases=143
+a=8 nodes=55 prime-bases=147
+a=9 nodes=1 prime-bases=147
+a=10 nodes=58 prime-bases=151
+a=11 nodes=89 prime-bases=155
+a=12 nodes=224 prime-bases=222
+a=13 nodes=191 prime-bases=232
+a=14 nodes=458 prime-bases=288
+a=15 nodes=94 prime-bases=291
+a=16 nodes=703 prime-bases=310
+a=17 nodes=725 prime-bases=338
+solution 2^18 * 3^1 * 5^4 * 7^1 * 11^1 * 13^1 * 19^1 * 37^1 * 79^1 * 109^1 * 157^1 * 313^1
+a=18 nodes=1789 prime-bases=676
+a=19 nodes=1097 prime-bases=682
+a=20 nodes=3721 prime-bases=889
+a=21 nodes=882 prime-bases=912
+a=22 nodes=3727 prime-bases=1114
+a=23 nodes=1211 prime-bases=1115
+a=24 nodes=11857 prime-bases=1530
+a=25 nodes=3988 prime-bases=1611
+a=26 nodes=10110 prime-bases=1846
+a=27 nodes=2245 prime-bases=1881
+a=28 nodes=6445 prime-bases=1966
+a=29 nodes=3327 prime-bases=2015
+a=30 nodes=31422 prime-bases=2532
+a=31 nodes=4020 prime-bases=2533
+a=32 nodes=26757 prime-bases=2618
+a=33 nodes=5388 prime-bases=2685
+a=34 nodes=20727 prime-bases=2762
+a=35 nodes=17103 prime-bases=3041
+a=36 nodes=86573 prime-bases=3357
+a=37 nodes=9406 prime-bases=3382
+a=38 nodes=164742 prime-bases=3701
+a=39 nodes=20140 prime-bases=3731
+B=1000000000000 range=1..63 nodes=439458 solutions=5

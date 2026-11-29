@@ -1,0 +1,59 @@
+solution 2^1 * 3^1
+solution 2^1 * 3^2 * 5^1
+a=1 nodes=55 prime-bases=161
+solution 2^2 * 3^1 * 5^1
+a=2 nodes=54 prime-bases=161
+a=3 nodes=1 prime-bases=161
+a=4 nodes=1 prime-bases=161
+a=5 nodes=1 prime-bases=161
+solution 2^6 * 3^1 * 5^1 * 7^1 * 13^1
+a=6 nodes=79 prime-bases=174
+a=7 nodes=46 prime-bases=174
+a=8 nodes=70 prime-bases=180
+a=9 nodes=1 prime-bases=180
+a=10 nodes=75 prime-bases=186
+a=11 nodes=114 prime-bases=193
+a=12 nodes=296 prime-bases=322
+a=13 nodes=256 prime-bases=341
+a=14 nodes=661 prime-bases=469
+a=15 nodes=124 prime-bases=475
+a=16 nodes=1088 prime-bases=524
+a=17 nodes=1098 prime-bases=556
+solution 2^18 * 3^1 * 5^4 * 7^1 * 11^1 * 13^1 * 19^1 * 37^1 * 79^1 * 109^1 * 157^1 * 313^1
+a=18 nodes=2898 prime-bases=1292
+a=19 nodes=1848 prime-bases=1322
+a=20 nodes=6549 prime-bases=1848
+a=21 nodes=1500 prime-bases=1907
+a=22 nodes=6543 prime-bases=2523
+a=23 nodes=2496 prime-bases=2538
+a=24 nodes=20831 prime-bases=3932
+a=25 nodes=7460 prime-bases=4205
+a=26 nodes=19954 prime-bases=5066
+a=27 nodes=3925 prime-bases=5173
+a=28 nodes=17019 prime-bases=5568
+a=29 nodes=8661 prime-bases=5761
+a=30 nodes=66738 prime-bases=8070
+a=31 nodes=9709 prime-bases=8071
+a=32 nodes=72205 prime-bases=8735
+a=33 nodes=12319 prime-bases=9052
+a=34 nodes=76050 prime-bases=9692
+a=35 nodes=38933 prime-bases=10820
+a=36 nodes=224513 prime-bases=12863
+a=37 nodes=30407 prime-bases=13024
+a=38 nodes=381746 prime-bases=14691
+a=39 nodes=69177 prime-bases=15120
+a=40 nodes=95783 prime-bases=15489
+a=41 nodes=246190 prime-bases=16789
+a=42 nodes=1832034 prime-bases=22636
+a=43 nodes=247755 prime-bases=22637
+a=44 nodes=333065 prime-bases=23538
+a=45 nodes=157895 prime-bases=23800
+a=46 nodes=3992223 prime-bases=26949
+a=47 nodes=130997 prime-bases=27085
+a=48 nodes=954008 prime-bases=27909
+a=49 nodes=1885368 prime-bases=29766
+a=50 nodes=10450907 prime-bases=34300
+a=51 nodes=1546144 prime-bases=35165
+a=52 nodes=2147073 prime-bases=36182
+a=53 nodes=486457 prime-bases=36496
+B=10000000000000000 range=1..63 nodes=25591400 solutions=5

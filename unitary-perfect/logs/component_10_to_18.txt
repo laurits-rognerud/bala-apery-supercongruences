@@ -1,0 +1,65 @@
+solution 2^1 * 3^1
+solution 2^1 * 3^2 * 5^1
+a=1 nodes=62 prime-bases=177
+solution 2^2 * 3^1 * 5^1
+a=2 nodes=61 prime-bases=177
+a=3 nodes=1 prime-bases=177
+a=4 nodes=1 prime-bases=177
+a=5 nodes=1 prime-bases=177
+solution 2^6 * 3^1 * 5^1 * 7^1 * 13^1
+a=6 nodes=92 prime-bases=194
+a=7 nodes=51 prime-bases=194
+a=8 nodes=81 prime-bases=204
+a=9 nodes=1 prime-bases=204
+a=10 nodes=88 prime-bases=213
+a=11 nodes=132 prime-bases=221
+a=12 nodes=350 prime-bases=390
+a=13 nodes=298 prime-bases=415
+a=14 nodes=793 prime-bases=583
+a=15 nodes=143 prime-bases=591
+a=16 nodes=1326 prime-bases=662
+a=17 nodes=1404 prime-bases=739
+solution 2^18 * 3^1 * 5^4 * 7^1 * 11^1 * 13^1 * 19^1 * 37^1 * 79^1 * 109^1 * 157^1 * 313^1
+a=18 nodes=3558 prime-bases=1693
+a=19 nodes=2336 prime-bases=1738
+a=20 nodes=8317 prime-bases=2497
+a=21 nodes=1910 prime-bases=2573
+a=22 nodes=8320 prime-bases=3512
+a=23 nodes=3227 prime-bases=3535
+a=24 nodes=26520 prime-bases=5712
+a=25 nodes=9924 prime-bases=6165
+a=26 nodes=26404 prime-bases=7594
+a=27 nodes=5099 prime-bases=7760
+a=28 nodes=22458 prime-bases=8433
+a=29 nodes=11378 prime-bases=8708
+a=30 nodes=90203 prime-bases=12582
+a=31 nodes=18940 prime-bases=12656
+a=32 nodes=98285 prime-bases=13831
+a=33 nodes=20066 prime-bases=14619
+a=34 nodes=133677 prime-bases=16127
+a=35 nodes=58424 prime-bases=18132
+a=36 nodes=301388 prime-bases=21961
+a=37 nodes=44474 prime-bases=22206
+a=38 nodes=697400 prime-bases=25806
+a=39 nodes=96880 prime-bases=26711
+a=40 nodes=154494 prime-bases=27433
+a=41 nodes=384314 prime-bases=30327
+a=42 nodes=2780922 prime-bases=43184
+a=43 nodes=386382 prime-bases=43185
+a=44 nodes=512854 prime-bases=45167
+a=45 nodes=270241 prime-bases=45877
+a=46 nodes=6107118 prime-bases=53858
+a=47 nodes=224949 prime-bases=54220
+a=48 nodes=1562190 prime-bases=56244
+a=49 nodes=2935988 prime-bases=60118
+a=50 nodes=17121897 prime-bases=72117
+a=51 nodes=2330479 prime-bases=74436
+a=52 nodes=5380345 prime-bases=78268
+a=53 nodes=936254 prime-bases=79091
+a=54 nodes=28111528 prime-bases=82703
+a=55 nodes=1767243 prime-bases=84350
+a=56 nodes=7796750 prime-bases=89081
+a=57 nodes=3668567 prime-bases=89777
+a=58 nodes=3354693 prime-bases=90601
+a=59 nodes=9824109 prime-bases=93410
+B=1000000000000000000 range=1..63 nodes=97305390 solutions=5

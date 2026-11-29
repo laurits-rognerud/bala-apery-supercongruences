@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vp}{v_p}
+\newcommand{\F}{\mathbb F}
+\title{Three further powers of a prime in adjacent Ap\'ery numbers}
+\author{Research note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single reciprocal-square sum determines the adjacent prime-power differences of both classical Ap\'ery sequences modulo $p^{3r+3}$. Their four coefficients are $-7,1,-5/2,5/2$. This gives the higher-level congruences for all twelve combinations in Peter Bala's 2022 table, including the already formalized A212334 and the separate A352655, A357506 and A357567 conjectures. The proof factors a product of two-by-two upper triangular matrices into its unit and nonunit index contributions.
+\end{abstract}
+
+Let $p\ge5$ be prime, $r\ge2$, $N=p^r$, $Q=N/p$, and $M=p^{3r+3}$. For $s=1,2$ put $A_s(n)=\sum_{k=0}^n\binom nk^2\binom{n+k}{k}^{s}$, and use $A=A_2$, $B=A_1$ as in Bala's paper. Define the vector
+\[
+ V(n)=(A(n),A(n-1),B(n),B(n-1)),\qquad w=(-7,1,-5/2,5/2).
+\]
+All congruences of rational numbers are in the localization at $p$.
+
+\begin{theorem}\label{main}
+For every prime $p\ge5$ and every integer $r\ge2$,
+\[
+  V(N)-V(Q)\equiv N^2\!\sum_{\substack{1\le k<N\\p\nmid k}} k^{-2}\ w\pmod M .
+\]
+\end{theorem}
+
+In particular, $a(n)=(B(n)+B(n-1))/2$, sequence A352655, satisfies $a(p^r)\equiv a(p^{r-1})\pmod M$. The $A$ and $B$ defects also cancel in $5A(n)-14B(n)$, the higher conjecture of A357567. The other consequences and earlier related work are described at the end.
+
+\section*{Four binomial sums from two matrix products}
+Fix $s=1$ or $2$. Define $f(x)=(1-x)^2(1+x)^s$, $g(x)=x^2 Z(x)$ and
+\[
+ D(x)=\begin{pmatrix}f(x)&g(x)\\0&1\end{pmatrix},\qquad
+ W(n)=\sum_{i=1}^n g(n/i)\prod_{k<i} f(n/k).
+\]
+Thus $W(n)$ is the upper-right entry of $\prod_{i=1}^nD(n/i)$ in increasing index order. The following choices give the four entries of $V$ up to constants independent of $n$.
+\[
+\begin{array}{c|c|c|c}
+ &s& Z(x)&\text{sequence value}\\ \hline
+ A(n)&2&(1+x)^2&1+W(n)\\
+ A(n-1)&2&(1-x)^2&1+W(n)\\
+ B(n)&1&1+x&1+W(n)\\
+ B(n-1)&1&-3+2x&2+W(n)
+\end{array}
+\]
+Indeed, outside the preceding product, the ordinary summand for $i>0$ contributes $x^2(1+x)^s$ and the shifted summand contributes $x^s(1-x)^2$, with $x=n/i$. The shifted endpoint vanishes. For $s=1$ add $f(x)-1$ to the shifted weight to obtain $x^2(-3+2x)$. This changes the sum by $\prod_{i=1}^nf(n/i)-1=-1$, since $f(1)=0$.
+
+For $J=pj$, $1\le j\le Q$, put $x=N/J=Q/j$, $P_j=\prod_{k<j}f(Q/k)$, and define the unit-prefix product
+\[
+ F(J)=\prod_{\substack{1\le i<J\\p\nmid i}}D(N/i)
+     =\begin{pmatrix} a(J)&b(J)\\0&1\end{pmatrix}.
+\]
+The product over all indices factors as the ordered product of $F(J)D(x)F(J)^{-1}$ over $p\mid J$ through $N$, followed on the right by $F(N)$. This identity is verified by cancellation of consecutive prefixes; all the unit factors have invertible top-left entries. The conjugate has diagonal $(f(x),1)$ and upper-right entry $a(J)g(x)+(1-f(x))b(J)$. The last $F(N)$ does not change the top-right entry since the last conjugate has $f(1)=0$. We obtain the exact identity
+\[
+ W(N)-W(Q)=\sum_{j=1}^Q P_j\big[(a(J)-1)g(x)-(f(x)-1)b(J)\big]. \tag{1}
+\]
+
+\section*{Unit moments}
+For a positive multiple $J$ of $p$ write $t=\vp(J)$,
+\[
+ U_m(J)=\sum_{\substack{1\le k<J\\p\nmid k}} k^{-m},\qquad
+ h_m=U_m(p),\qquad c=U_2(N)/N,\qquad d=h_4/p .
+\]
+Then $\vp(d)\ge0$ for $p\ge7$ and $\vp(d)\ge-1$ for $p=5$.
+
+\begin{lemma}\label{harm}
+For $1\le t\le r$ we have
+\[
+ U_2(J)\equiv cJ+dJ^3\pmod {p^{t+3}},\qquad
+ U_1(J)\equiv-\tfrac12cJ^2-\tfrac14dJ^4\pmod {p^{2t+3}}.
+\]
+Also $\vp(U_3(J))\ge2t-1$, and $\vp(U_3(J))\ge2t$ if $p\ge7$.
+\end{lemma}
+\begin{proof}
+Write $J=pm$. In complete blocks of length $p$ expand $(k+pb)^{-2}$ for $1\le k<p$, $0\le b<m$. For $e\ge0$,
+\[
+ \vp\left(\sum_{b=0}^{m-1}b^e\right)\ge\vp(m)-\lfloor\log_p(e+1)\rfloor .
+\]
+Indeed, expand $b^e$ as an integer combination of $\binom b\ell$, sum to $\binom m{\ell+1}$ and use $\binom m{\ell+1}=\frac m{\ell+1}\binom{m-1}\ell$. The coefficient of $p^e b^e$ is $(-1)^e(e+1)h_{e+2}$. For $e=3$ it gains a power of $p$ since $p\mid h_5$. All $e\ge4$ have sufficient valuation for modulus $p^{\vp(m)+4}$; the only borderline pair is $e=4,p=5$, where the coefficient $e+1$ supplies the missing power. Pairing $k$ with $p-k$ gives $h_3\equiv-3p h_4/2\pmod {p^3}$ because $p\mid h_5$. Thus
+\[
+ U_2(pm)\equiv m h_2-2p h_3\sum b+3p^2 h_4\sum b^2
+ \equiv m h_2+p^2h_4 m(m^2-1)\pmod{p^{t+3}} .
+\]
+Writing the answer as $(h_2/p-ph_4)J+dJ^3$ and evaluating at $J=N$ shows $c\equiv h_2/p-ph_4\pmod{p^3}$, since $\vp(dN^2)\ge3$. In particular $c$ is integral at $p$.
+
+Every complete aligned block of length $p^h$ has $\vp(U_m)\ge h-1$, by induction: the $p$ subblocks agree modulo $p^{h-1}$ under translation. If $(p-1)\nmid m$ the same induction starts with divisibility by $p$ on a block of length $p$ and gives $\vp(U_m)\ge h$; to see the extra digit under translation, the linear Taylor coefficient on passing from $p^{h-1}$ to $p^h$ is multiplied by $\sum_{b=0}^{p-1}b$, a multiple of $p$, and higher terms are divisible by $p^h$ for $h\ge2$. Translating the full resulting block by a multiple of $p^h$ preserves its value modulo $p^h$. These bounds apply in particular to $U_4,U_5$. Pairing $k$ with $J-k$ gives $2U_3(J)=-3J U_4(J)+O(p^{2t+\vp(U_5(J))})+O(p^{3t})$, hence the stated bounds for $U_3$.
+
+For $U_1$, pairing gives
+\[
+ 2U_1(J)\equiv-JU_2(J)-J^2U_3(J)-J^3U_4(J)\pmod {p^{2t+3}} .
+\]
+Here the next term $J^4U_5$ has valuation at least $4t+1$ and $5t\ge2t+3$. The preceding pairing for $U_3$ gives $U_3\equiv-3J U_4/2\pmod{p^3}$. For $t=1$ we have $U_4(pm)\equiv mh_4=dJ\pmod{p^2}$ by block expansion and $p\mid h_5$. For $t\ge2$ both $J^3U_4$ and $dJ^4$ have valuation at least $4t-1\ge2t+3$. Substitution proves the second formula.
+\end{proof}
+
+Set
+\[
+ H(J)=\sum_{\substack{1\le u<v<J\\p\nmid uv}}\frac1{uv^2}.
+\]
+The following precisions will be used only when $s=1$.
+\begin{lemma}\label{double}
+For all $t\ge1$, $\vp(H(J))\ge t-1$. For the finer assertions assume $1\le t\le r$. If $r=3$, then $H(J)\equiv (J/p)H(p)\pmod {p^t}$. If $r=2$, $p\ge7$, the same formula holds modulo $p^{t+1}$.
+\end{lemma}
+\begin{proof}
+In a block of length $p^h$ the ordered-pair sum has valuation at least $h-1$. For induction, the inner-block contributions agree under translation modulo $p^{h-1}$, while the contributions from two complete subblocks factor into the products of inverse and inverse-square sums of valuation at least $h-1$ each. The base $h=1$ needs only integrality. Subdividing a multiple of $p^t$ into aligned blocks yields the first claim.
+
+For the two finer claims use blocks of length $p$, writing $J=pm$. Pairs in distinct blocks contribute multiples of $p^3$ because on each block the inverse sum has valuation at least two and the inverse-square sum at least one. This first assertion follows by translation from $h_1\equiv0\pmod{p^2}$ and $p\mid h_2$. In the block translated by $pb$, the ordered-pair sum is
+\[
+ H(p)-pb\,E+p^2b^2 E'+O(p^3),\qquad
+ E=\sum_{u<v<p}\left(\frac1{u^2v^2}+\frac2{uv^3}\right),
+\]
+where $E'$ is integral at $p$ and independent of $b$. For $r=3$ the desired modulus is at most $p^3$. With $\vp(m)=t-1$, the sums of $b$ and $b^2$ for $0\le b<m$ are divisible by $p^{t-1}$. For $r=2,p\ge7$, also $E\equiv0\pmod p$: the first sum is $(h_2^2-h_4)/2$, and reversing the order $u,v$ by $k\mapsto p-k$ makes twice the second sum without its coefficient equal to $h_1h_3-h_4$ modulo $p$. Each expression vanishes. This gives the additional digit, including $t=2$.
+\end{proof}
+
+\section*{Expanding the conjugation}
+Write $\beta=f'(0)$, $\eta=[x^2]\log f(x)$, $z=Z(0)$, $z'=Z'(0)$, and define the polynomials
+\[
+ D_1(x)=\frac{f(x)-1}{x},\quad
+ K(x)=(-\beta/2+\eta x) Z(x)-zD_1(x),\quad
+ L(x)=-\beta Z(x)/4-zD_1(x).
+\]
+We exclude temporarily $(p,r)=(5,2)$. For each $J=pj$ the bracket in (1) is congruent modulo $M$ to
+\[
+ cN^3K(x)+dN^3 J^2 L(x)-z\beta N^3(f(x)-1)H(J). \tag{2}
+\]
+We verify the error estimates. For unit indices $i$, each argument $N/i$ is divisible by $p^r$. Up to cubic order,
+\[
+ \log a=\beta N U_1+\eta N^2 U_2+[x^3]\log f(x)\,N^3 U_3+\cdots,
+\]
+where the coefficient in degree $k$ has denominator dividing $k$, since $f=(1-x)^2(1+x)^s$. Multiply by $g(x)$, whose valuation is at least $2(r-t)$. The cubic logarithm term then has valuation at least $5r-1\ge3r+3$. Terms of degree at least four also vanish when $r\ge3$, since $kr-\vp(k)\ge3r+3$ for $k\ge4$. For $r=2,p\ge7$, degree four gains $t$ from $U_4(J)$ and therefore suffices after multiplication by $g(x)$; higher degrees suffice directly. Exponentiation changes none of the terms retained: $\vp(\log a)\ge r+2t$ since $U_1$ has valuation at least $2t$, $U_2$ at least $t$ and $t\le r$. Its square times $g(x)$ has valuation at least $4r+2t\ge3r+3$. Higher terms of the exponential have at least the same valuation, since $\vp(\ell!)\le(\ell-1)/(p-1)$ and $\vp(\log a)\ge r+2t$.
+
+For the upper-right entry of the unit product, expand the product preceding each marked index to obtain
+\[
+ b=zN^2U_2+N^3\big(z'U_3+z\beta H(J)\big)+O(p^{4r}).
+\]
+The $U_3$ term times $f(x)-1$ has valuation at least $4r+t-1$, sufficient for $r\ge3$, and the improvement in Lemma~\ref{harm} suffices for $r=2,p\ge7$. The order-four remainder suffices directly when $r\ge3$, or when $r=2,t=1$. At $r=t=2$, $J=N=p^2$. Modulo $p$, the coefficient of a formal variable $y^4$ in the upper-right entry of $\prod_{i<J,\ p\nmid i}D(y/i)$ vanishes. Indeed, the $p$ complete blocks give identical matrix polynomials modulo $p,y^5$. Their common value is $I+E$ with all entries of $E$ divisible by $y$. Its $p$th power is $I+E^p=I$ in this quotient since $p\ge7$.
+
+Substituting Lemma~\ref{harm} in the two expansions produces (2). The additional term $\eta d N^2 J^3 g(x)$ has valuation at least $4r+t+\vp(d)$, sufficient in every case under consideration. The first and second harmonic remainders give valuations at least $r+(2t+3)+2(r-t)$ and $2r+(t+3)+(r-t)$ where needed, both at least $3r+3$.
+
+\section*{Summing the three terms}
+The contribution of the middle term in (2) is zero modulo $M$. If $p\ge7$, only $t=1$ needs checking, since $d$ is integral. At $t=1$, $P_j\equiv1\pmod p$, $x\equiv0\pmod p$, and $\sum_{j\le Q,\ p\nmid j}j^2\equiv0\pmod p$. For $p=5$, $r\ge3$, $\vp(d)\ge-1$, so at $t=1$ we need $\sum_{j\le Q,\ 5\nmid j} j^2 P_jL(Q/j)\equiv0\pmod {25}$. Here $Q/j\equiv0\pmod {25}$. Modulo $25$ the factors of $P_j$ can differ from one only at multiples of $Q/5$. On unit indices in each block of length $Q/5$, the product is therefore constant and equals $1$ modulo $5$. The sum of squares on units in each such block vanishes modulo $5$, and their total over the full range vanishes modulo $25$. The latter follows by taking full blocks of length $25$, in which the unit-square sum is zero modulo $25$ by multiplication by $2$. These two observations prove the weighted assertion.
+
+For the last term of (2) there is nothing to prove if $\beta=0$. If $r\ge4$, Lemma~\ref{double} and $\vp(f(x)-1)\ge r-t$ provide $r-1\ge3$ extra powers. Otherwise Lemma~\ref{double} replaces $H(J)$ by $(J/p)H(p)$ with the necessary precision. The resulting term is a constant times $N^3 Q\sum_jP_jD_1(x)$.
+
+We record the needed sums at scale $Q$. For $j<Q$ all $x_j=Q/j$ belong to $p\mathbb Z_{(p)}$. Both $\sum_{j<Q}x_j$ and $\sum_{j<Q}x_j^2$ vanish modulo $p^3$: partitioning by the valuation of $j$ gives shells $p^h U_1(p^h)$ and $p^{2h}U_2(p^h)$, respectively, and Lemma~\ref{harm} gives the stated level of divisibility. In expressions modulo $p^3$, therefore,
+\[
+ P_Q\equiv1,\qquad \sum_{j<Q}P_j x_j\equiv0,\qquad
+ \sum_{j<Q}P_j x_j^2\equiv0 .
+\]
+For the first two equalities, the cross term $\sum_{k<j<Q}x_k x_j$ equals $\big((\sum x_j)^2-\sum x_j^2\big)/2$ and vanishes to the same precision.
+
+When $\beta\ne0$, necessarily $s=1$, $\beta=-1$, $f=1-x-x^2+x^3$. In this case $S=\sum_{j=1}^Q P_j\equiv0\pmod{p^3}$. Indeed $P_j=1+\sum_{k<j}(f(x_k)-1)P_k$ gives
+\[
+ S=Q+Q\sum_{k<Q}P_k(1-2x_k^2+x_k^3)\equiv Q+Q(S-P_Q)\pmod{p^3},
+\]
+using $(f(x)-1)(1-1/x)=1-2x^2+x^3$. Since $1-Q$ is a unit, the assertion follows. Also $D_1=-1-x+x^2$ and $x_Q=1$, so $\sum_{j=1}^Q P_jD_1(x_j)\equiv0\pmod{p^3}$. This disposes of the last term of (2).
+
+Finally, $\sum_{j=1}^Q P_j K(x_j)\equiv K(1)-K(0)\pmod{p^3}$. Indeed, the nonconstant terms at $j<Q$ vanish by the preceding sums, all powers of degree at least three being zero individually. At the endpoint $P_Q\equiv1$. For the constant term on the interior, when $s=1$ use $S-P_Q\equiv-1$. When $s=2$, $K(0)=-3\beta z/2=0$. Evaluating $K(1)-K(0)$ for the four choices in the opening table gives $-7,1,-5/2,5/2$ in order. Equations (1) and (2) prove Theorem~\ref{main}.
+
+At $(p,r)=(5,2)$ the four differences divided by $25^3$, reduced modulo $125$, are $(92,94,15,110)$ by the defining finite binomial sums. Also $U_2(25)\equiv2350\pmod{3125}$, so $c\equiv94\pmod{125}$. These are exactly $94$ times the four claimed coefficients. The command \texttt{python check\_apery\_defects.py} reproduces this case using exact binomial coefficients and checks further cases from the defining sums.
+
+\section*{Bala's twelve combinations}
+Let $(a,a',b,b')$ denote the four coordinates of $V(n)$. The following table reproduces the six pairs in Bala's 2022 note [1]. The conclusions here use precisely these functions and the common prime range $p\ge5$ in that table. In particular, A212334 divides its displayed linear combination by $12$, and A352655 divides by $2$; both divisors are units for every prime in scope. A357567 uses its linear combination unscaled. The lower index in the table accounts for the shift in the records A357956 and A357957.
+\[
+\begin{array}{c|l|l}
+ &\text{linear combination}&\text{nonlinear companion}\\ \hline
+1&a+7a'&a^5(a')^7\\
+2&b+b'&b^3b'\\
+3&5a-14b&a^{25}/b^{42}\\
+4&5a'-2b'&(a')^5-(b')^2\\
+5&5a+14b'&a^{25}(b')^{14}\\
+6&5a'+2b&(a')^5 b^6
+\end{array}
+\]
+For each function $G$ in the table, direct differentiation gives $\nabla G(5,1,3,1)\cdot w=0$. The ordinary and shifted Ap\'ery supercongruences [2] imply $V(Q)\equiv V(1)=(5,1,3,1)\pmod{p^3}$. The only denominator in the table is a power of $b$, which is a unit for all $p\ge5$. The first-order Taylor formula together with Theorem~\ref{main} now yields $G(V(N))\equiv G(V(Q))\pmod{p^{3r+3}}$, since terms quadratic in the defect are divisible by $p^{6r}$. At level one, $A$ and $B$ are respectively rows 2 and 1 of Bala's Legendre array A364113, as recorded in that entry. Dabish's prime-level row formulas [3] give, for $p\ge7$ and $H=\sum_{k=1}^{p-1}1/k$,
+\[
+ V(p)-V(1)\equiv-2pH\,w\pmod{p^5}.
+\]
+Consequently the same linear calculation handles the prime level modulo $p^5$. For $p=5$ direct evaluation gives $V(5)\equiv(255,1751,1878,1251)\pmod{3125}$, whose difference from $V(1)$ is $1750w$ modulo $3125$. Thus all twelve combinations satisfy both statements in [1].
+
+The combination A212334 has a prior Lean proof of both levels by Tanner Clary [4]. The reduction of the enhanced Ap\'ery conjectures to three linear defect relations also appears in rbajaj5's public work [5]. Theorem~\ref{main} proves these relations and identifies the common scalar. This note supplies a written proof and a reproducible numerical verifier.
+
+\section*{Sources}
+[1] Peter Bala, \emph{Some conjectural supercongruences for the Ap\'ery numbers}, 27 October 2022. \href{https://oeis.org/A357956/a357956.pdf}{Original two-page table}. See also \href{https://oeis.org/A352655}{A352655}, \href{https://oeis.org/A357506}{A357506}, \href{https://oeis.org/A357567}{A357567}, and \href{https://oeis.org/A357956}{A357956}.
+
+\smallskip\noindent[2] Armin Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra \& Number Theory 8 (2014), 1985--2008, Theorem 3.2 and surrounding examples. \url{https://arxiv.org/abs/1401.0854}
+
+\smallskip\noindent[3] Dominic A. Dabish, \emph{Universal prime-level Legendre-row defect}, public note, 27 November 2026. \href{https://github.com/DomTheDeveloper/math/issues/127}{Dated record and proof}, final comment. The row identification is in \href{https://oeis.org/A364113}{OEIS A364113}.
+
+\smallskip\noindent[4] Tanner Clary, \emph{OEIS A212334: Proofs of Peter Bala's supercongruence conjectures}, registered 26 November 2026. \url{https://github.com/tanclary/oeis-a212334-palomar}
+
+\smallskip\noindent[5] rbajaj5, \emph{The Ap\'ery enhanced-congruence packet}, 2026. \href{https://github.com/rbajaj5/a183068-supercongruence/blob/main/RESULT_INDEX.md}{Result index and proof links}.
+\end{document}

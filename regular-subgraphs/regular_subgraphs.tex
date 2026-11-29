@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref,microtype,xcolor}
+\definecolor{ink}{HTML}{18495A}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\alpha}
+\newcommand{\K}{K}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{ink} RESEARCH NOTE \hfill 29 NOVEMBER 2026}
+\begin{center}
+{\LARGE A larger graph avoiding regular induced subgraphs of prime order}\par
+\end{center}
+A graph is \emph{regular} when all its vertices have the same degree. Taking an induced subgraph means selecting vertices and keeping every edge between them. Let $N_p$ be the least number of vertices that forces an induced regular subgraph on \emph{exactly} $p$ vertices. This is the exact-order variant studied by Dyson and McKay [1]. The original Erd\H{o}s question concerns subgraphs on \emph{at least} a specified number of vertices.
+
+\begin{theorem}\label{thm:main}
+For every odd prime $p$, put $b=p-1$. Then
+\[
+ N_p\ \ge\ 1+\frac{b}{2}\left\lfloor\frac{16b}{7}\right\rfloor .
+\]
+Here $\lfloor x\rfloor$ is the greatest integer at most $x$. The leading coefficient of $b^2$ in the explicit construction is $8/7$. The corresponding coefficient in Theorem 4.2 of [1] is $9/8$.
+\end{theorem}
+
+For example, at $p=29$ the construction gives a graph on $896$ vertices, improving the $882$ vertices in Theorem 4.2 of [1]. It follows that every proposed threshold of at most $896$ fails for $p=29$. We make no claim about the exact value of $N_{29}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,edge/.style={line width=.65pt,color=ink!75}, old/.style={circle,fill=ink,inner sep=2.9pt}, new/.style={circle,draw=ink,fill=white,inner sep=2.0pt}]
+\coordinate (a) at (0,1.9);\coordinate(b) at (-2.5,-1.25);\coordinate(c) at (2.5,-1.25);\coordinate(d) at (0,-.25);
+\foreach \u/\v in {a/b,b/c,c/a,d/a,d/b,d/c}{
+\draw[edge] (\u)--(\v) node[new,pos=.333]{} node[new,pos=.667]{};
+}
+\foreach \u in {a,b,c,d}{\node[old] at (\u){};}
+\end{tikzpicture}\par
+{\small The 16-vertex template. Each of the six edges of the complete graph on four vertices has been replaced by a path with three edges.}
+\end{center}
+
+\section*{A divisibility property}
+For a finite simple graph $F$, denote its three-edge subdivision by $H(F)$. Each edge $uv$ of $F$ becomes a path $u,a,b,v$, with fresh internal vertices $a,b$. Call $u$ the owner of $a$ and $v$ the owner of $b$. A \emph{clique expansion} replaces each vertex of $H(F)$ by a clique of prescribed size and joins all pairs between blocks corresponding to adjacent vertices. Sizes may differ and may be zero.
+
+\begin{lemma}\label{lem:div}
+In any clique expansion of $H(F)$, the size of each connected component of a nonempty induced $d$-regular subgraph is divisible by $d+1$.
+\end{lemma}
+\begin{proof}
+Keep only the vertices selected in the induced subgraph. For each old edge $uv$, the two internal blocks together form a clique $E$. An occupied internal block whose owner block is empty has all its neighbours within $E$. The occupied portion of $E$ then has exactly $d+1$ vertices, exhausting the degrees of its members. This portion is an isolated clique. Remove all such components.
+
+Every remaining internal vertex has an occupied owner. Select one representative from each occupied original block. The closed neighbourhood of a representative consists of that whole original block and all selected vertices owned by it. Different representatives have disjoint closed neighbourhoods and these cover all remaining vertices. Each neighbourhood has size $d+1$ and lies within one component, giving the claim.
+\end{proof}
+
+Let $\ind(X)$ be the maximum size of an independent set, a set with no two adjacent vertices, of a graph $X$. Let $v$ and $e$ be the numbers of vertices and edges of $F$. Then
+\[
+ |H(F)|=v+2e,\qquad \ind(H(F))=e+\ind(F).
+\]
+Indeed, if $X$ is the set of original vertices selected, one internal vertex per old edge may be added unless both endpoints are in $X$. The best possible size for this $X$ is $e+|X|-e(F[X])$, where $e(F[X])$ counts old edges having both endpoints in $X$. Removing one endpoint per such edge leaves an independent set, so $|X|-e(F[X])\le\ind(F)$. Equality is attained by taking $X$ independent of maximum size.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Write $b=7q+r$, $0\le r\le6$, and put $s=b/2$. Use $q$ disjoint copies of $H(K_4)$, with every vertex expanded to a clique of size $s$. Each copy has $16s=8b$ vertices and independence number $7$. If $r\ge4$, include a copy of $H(K_3)$ with the same expansion. This is a nine-cycle before expansion, contributes $9s$ vertices, and uses four units of the independence budget. Fill each remaining unit with a disjoint clique of size $b$. A clique of size $b$ can itself be built from two adjacent blocks of size $s$. Here $K_j$ denotes the complete graph on $j$ vertices.
+
+The total independence number is $b$, and every clique has size at most $2s=b$ since the subdivision templates are triangle-free. If an induced $d$-regular subgraph had $p$ vertices, Lemma \ref{lem:div} would imply $d+1\mid p$. The possibilities $d=0$ and $d=p-1$ require an independent set or clique of size $p$, respectively. Both are excluded.
+
+The vertex count divided by $b$ is $b+q+\tfrac12{\bf1}_{r\ge4}$, where the indicator is one when $r\ge4$ and zero otherwise. This equals $\tfrac12\lfloor16b/7\rfloor$.
+\end{proof}
+
+\section*{How much further can this construction go?}
+The constant and the rounding in Theorem \ref{thm:main} are optimal within this family even when block sizes vary.
+
+\begin{theorem}\label{thm:opt}
+Let $b$ be a positive even integer. Among disjoint unions of clique expansions of induced subgraphs of three-edge subdivisions with independence and clique numbers both at most $b$, the largest order is exactly $\tfrac b2\lfloor16b/7\rfloor$.
+\end{theorem}
+\begin{proof}
+First, every induced subgraph $J$ of $H(F)$ satisfies $\ind(J)\ge 7|J|/16$. For an isolated vertex, remove it and include it in an independent set. For a leaf, remove it and its neighbour and include the leaf. Each operation preserves the asserted lower bound inductively. If all vertices have degree at least two, every occupied internal vertex forces the entire old three-edge path to be present. Hence $J=H(F')$ for a simple graph $F'$ with $v'$ vertices and $e'$ edges. Set $d=2e'/v'$. A uniformly random ordering of $F'$ yields an independent set by selecting vertices earlier than all their neighbours. Its expected size is the sum of $1/(1+\deg u)$ over vertices $u$, which is at least $v'/(1+d)$ by convexity. Since
+\[
+ d+\frac{16}{1+d}-7=\frac{(d-3)^2}{1+d}\ge0,
+\]
+we have $7v'\le 2e'+16\ind(F')$. The independence formula above gives the desired bound for $J$. The empty case is immediate.
+
+Now take the union $J$ of the occupied templates. Divide every block size by $b$, obtaining nonnegative weights $x_u\le1$ with $x_u+x_v\le1$ for every edge $uv$. The sum of the weights is bounded by the maximum of the same linear objective over this polytope. It has a maximizing extreme point with all coordinates in $\{0,1/2,1\}$. Indeed, consider the vertices with strictly fractional coordinates and the edges where equality holds. A bipartite connected component, including an isolated vertex, permits a sufficiently small alternating perturbation in either direction, contradicting extremality. A component with an odd cycle has all coordinates $1/2$.
+
+At this optimum let $I$ be the vertices of weight one and $W$ those of weight one half. The set $I$ is independent and has no edges to $W$. Therefore
+\[
+ b\ge\ind(J)\ge |I|+\tfrac7{16}|W|
+       \ge \tfrac78\big(|I|+\tfrac12|W|\big).
+\]
+The optimum is a half-integer, so it is at most $\tfrac12\lfloor16b/7\rfloor$. Multiplying by $b$ bounds the total number of vertices. The construction in Theorem \ref{thm:main} uses only the parity of $b$ to attain this count. A two-block clique is realized using an induced edge of a subdivision.
+\end{proof}
+
+\small
+\textbf{Sources.} [1] P. W. Dyson and B. D. McKay, \emph{Ramsey numbers for regular induced subgraphs}, version 3 (2026), Sections 1 and 4.
+\href{https://arxiv.org/abs/2604.08215}{arXiv:2604.08215}.
+The original asymptotic question and references are at \href{https://www.erdosproblems.com/82}{Erd\H{o}s Problem 82}. The cycle-clique optimality assertion following [1, Theorem 4.2] concerns cycle-based templates. The template $H(K_4)$ has vertices of degree three and lies outside that class.
+\end{document}

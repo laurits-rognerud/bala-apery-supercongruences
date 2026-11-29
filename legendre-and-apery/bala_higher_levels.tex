@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The leading defect in Bala's higher Legendre towers}
+\author{Research note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The ordinary and adjacent defects in every integer row of Bala's Legendre array share the same harmonic factor modulo $p^{3r+1}$ at each prime-power index $p^r$ with $r\ge2$. Explicit cubic and quadratic row polynomials determine their ratio. This proves one of the three extra powers sought in the higher-level combinations in A364118, A364119 and A364300.
+\end{abstract}
+
+For integers $n\ge0$ and $R$, let $T_R(n)=[x^n](1-x)^{-1}P_n((1+x)/(1-x))^R$, where $P_n$ is the Legendre polynomial normalized by $P_n(1)=1$. Fix a prime $p\ge5$, $r\ge2$, $N=p^r$ and $Q=N/p$. Write $\Delta_d=T_R(N-d)-T_R(Q-d)$ for $d=0,1$. Congruences of fractions are understood after cancellation of factors of $p$.
+
+\begin{theorem}
+Set $c=p^{-1}\sum_{j=1}^{p-1}j^{-2}$, integral at $p$. Then
+\[
+ \Delta_0\equiv-\tfrac12cN^3 R(R^2-R+5),\qquad
+ \Delta_1\equiv-\tfrac12cN^3 R(4R-9)\pmod{p^{3r+1}}
+\]
+for every integer $R$.
+\end{theorem}
+
+The two corrections cancel in $3T_3(n)-11T_3(n-1)$ from A364118, and in $7T_4(n)-17T_4(n-1)$ from A364119. In the signed reciprocal row $a(n)=(-1)^nT_{-2}(n)$ they cancel in $17a(n)-11a(n-1)$ from A364300. Each combination therefore has the same value at $N$ and $Q$ modulo $p^{3r+1}$. The OEIS higher-level conjectures ask for $p^{3r+3}$. At level one, Dabish [2] already derived the corresponding two row polynomials modulo $p^5$ for nonnegative rows and $p\ge7$.
+
+\paragraph{Sums over units.}
+For a positive multiple $X$ of $p$, write $U_j(X)=\sum_{0<k<X,\ p\nmid k}k^{-j}$ and $t=v_p(X)$. Then
+\[
+ U_2(X)\equiv cX\pmod {p^{t+1}},\qquad
+ U_1(X)\equiv-\tfrac12 cX^2\pmod {p^{2t+1}}. \tag{1}
+\]
+Start with $X=p$. The inverse squares sum to zero modulo $p$, so $c$ is integral at $p$. To pass from $p^h$ to $p^{h+1}$ translate the first block successively by $bp^h$, $0\le b<p$. In $(k+bp^h)^{-2}$ the linear term sums to $-2p^h(\sum_b b)U_3(p^h)$ and has valuation at least $h+2$, since $p\mid\sum_b b$ and $p\mid U_3(p^h)$. The quadratic term has valuation at least $2h+1$ since $p\mid\sum_b b^2$, and higher terms have valuation at least $3h$. Both bounds reach $h+2$ for $h\ge1$. Thus $U_2(p^{h+1})\equiv pU_2(p^h)\pmod{p^{h+2}}$. Translating a block of length $p^t$ by a multiple of $p^t$ preserves its sum modulo $p^{t+1}$, again because $p\mid U_3(p^t)$. This gives the result for any $X$. Pairing $k$ with $X-k$ gives $2U_1(X)\equiv-X U_2(X)-X^2 U_3(X)\pmod{p^{3t}}$. Since $p\mid U_3(X)$, this proves (1).
+
+\paragraph{Reduction to one varying coordinate.}
+Suppose $R\ge1$. For a tuple of nonnegative indices put $S=\sum i_j$, $L=N-S$. The ordinary and shifted summands giving $T_R(N-d)$ are respectively
+\[
+ \binom{RN+L}{RN}\prod_{j=1}^R\binom N{i_j}^{\!2}\quad (L\ge0),\qquad
+ (-1)^{L-1}\binom{RN-1}{L-1}\prod_{j=1}^R\binom{N+i_j-1}{i_j}^{\!2}\quad(L>0).
+\]
+These formulas follow from $P_n((1+x)/(1-x))=(1-x)^{-n}\sum_i\binom ni^2x^i$ and Euler's hypergeometric transformation [1,2]. All tuples with at least two positive coordinates together contribute zero to $\Delta_d$ modulo $p^{3r+1}$, as follows.
+
+When all coordinates are divisible by $p$, pair each summand with its counterpart at $Q$ by scaling the indices. Put $t=\min(r,v_p(i_1),\dots,v_p(i_R))$ with $v_p(0)=\infty$. Jacobsthal's binomial congruence [3, Lemma 5.1] gives a ratio of $1$ modulo $p^{r+2t}$ for every factor. The shifted binomials have scale-invariant prefactors $N/(N+i)$ and $L/(RN)$ which put them in Jacobsthal's form. Each of the positive coordinates is less than $N$. The one attaining $t$ supplies $2(r-t)$ in the scaled product, since each unsquared binomial is $N/i$ times an integer. Another positive coordinate supplies at least two more powers, giving a difference divisible by $p^{3r+2}$.
+
+If at least two coordinates are units modulo $p$, their squared factors supply $p^{4r}$. With exactly one unit coordinate and at least one other positive coordinate, fix all but the unit and set $t$ equal to the minimum of $r$ and their valuations. Then $t\le r-1$. The estimate in the proof of Theorem 1 of [1] gives valuation $2(r-t)+2r+t\ge3r+1$ after summing over the unit. Explicitly, extract $N^2/i^2$ from its squared factor. The remaining integer weight is constant modulo $p^{r-h+1}$ on units in an aligned block of length $p^h$ for $h\le t$. The unit reciprocal-square sum on that block is divisible by $p^h$. Subdividing by powers of $p$ shows that the weighted sum is divisible by $p^t$. This proves the reduction. The isolated unshifted coordinate $i=N$ contributes one at both scales.
+
+\paragraph{Endpoint and interior terms.}
+For $d=0$ put $a=R$, $b=R+1$. For $d=1$ put $a=-R$, $b=1$. Set $F_N=\prod_{j=1}^{N-1}(1+aN/j)$, so the all-zero tuple equals $bF_N$. Its factors are $1$ modulo $p$. In $F_N/F_Q$ cancel the factors with $p\mid j$. The logarithm of the quotient becomes
+\[
+ aN U_1(N)-\tfrac12a^2N^2U_2(N)\equiv-\tfrac12c a(a+1)N^3\pmod{p^{3r+1}} .
+\]
+The cubic term has the extra factor $p\mid U_3(N)$, and $jr-v_p(j)\ge3r+1$ for $j\ge4$. Exponentiation preserves the displayed term. Thus $b(F_N-F_Q)\equiv-\tfrac12cba(a+1)N^3$ modulo the same modulus.
+
+For one specified interior position $0<i<N$, the sum equals $F_N S(N)$, where
+\[
+ S(N)=N^2\sum_{i=1}^{N-1}\frac{Z(N/i)}{i^2}\prod_{j<i}B(N/j).
+\]
+The three quantities in this expression are
+\[
+\begin{array}{c|c|c|c}
+d&B(x)&Z(x)&\beta=B'(0)\\ \hline
+0&(1-x)^3/(1-(R+1)x)&1&R-2\\
+1&(1+x)^2(1-x)/(1+(R-1)x)&(1-x)/(1+(R-1)x)&2-R .
+\end{array}
+\]
+This follows by writing the end weight as a product and replacing the omitted indices $k$ at its upper end by $N-j$. Both rational functions have integral power-series coefficients at zero and constant term one. We claim
+\[
+ S(N)-S(Q)\equiv cN^3(1+3\beta/2)\pmod{p^{3r+1}}. \tag{2}
+\]
+
+First match all $p$-divisible $i$ with $i/p$ at scale $Q$. Set $t=v_p(i)<r$. The product quotient is $\prod_{j<i,\ p\nmid j} B(N/j)$. Its defect modulo $p^{r+2t+1}$ is $\beta N U_1(i)\equiv-\beta cN i^2/2$. The quadratic logarithm term has valuation at least $2r+t\ge r+2t+1$ by (1). Higher terms have the required valuation, since $r\ge2$ and the coefficients of $\log B(x)$ have denominators dividing the degree. The smaller product and $Z$ equal one modulo $p$. Restoring $N^2/i^2$ yields $-\beta cN^3/2$ for each of the $Q-1\equiv-1\pmod p$ indices.
+
+For unit $i$, put $P_j=\prod_{k<j}B(N/k)$, so $P_i=1+\sum_{j<i}(B(N/j)-1)P_j$. Replacing $Z(N/i)$ by $1$ changes $\sum_{i\ \mathrm{unit}}i^{-2}Z(N/i)P_i$ by zero modulo $p^{r+1}$, since the linear term reduces to $Z'(0)N U_3(N)$ as $P_i\equiv1\pmod p$. Interchanging sums, the tail $\sum_{i>j,\ p\nmid i}i^{-2}$ has valuation at least $v_p(j)$ by (1) for $p\mid j$ and by integrality otherwise. We may therefore replace $(B(N/j)-1)P_j$ by $\beta N/j$, the difference having valuation at least $r-v_p(j)+1$.
+
+For the $Q-1$ multiples of $p$, each $N/j$ times the tail gives $-cN$ modulo $p^{r+1}$ by (1). For unit $j$, the residual sum is $N$ times $\sum_{j<i,\ p\nmid ij}1/(j i^2)$, which vanishes modulo $p^{r+1}$. Indeed, the ordered pairs in distinct blocks of length $p$ factor into two complete sums of inverses and of inverse squares, each zero modulo $p$. Pairs in the same block give $Q$ identical contributions modulo $p$, and $p\mid Q$. With the constant term $U_2(N)$, the total is $cN(1+\beta)$ modulo $p^{r+1}$. Multiplying by $N^2$ and adding the matched terms proves (2).
+
+As $S(Q)$ is divisible by $p^2$, the difference $F_NS(N)-F_QS(Q)$ equals $S(N)-S(Q)$ at the required precision by (2), $F_N\equiv1\pmod p$, and $F_N-F_Q\equiv0\pmod{p^{3r}}$. There are $R$ choices of position. Adding the endpoint gives the coefficient $-ba(a+1)/2+R(1+3\beta/2)$ of $cN^3$. Substitution proves both formulas for positive rows. For fixed $n$, $T_R(n)$ is a rational polynomial in $R$, by expanding $(1+Y(x))^R$ in $\binom Rk$ through $k=n$. Approximating any integer $R$ by a positive integer congruent modulo a sufficiently high power of $p$ therefore preserves all the polynomial values to the required precision. This gives zero and negative rows as well.\hfill$\square$
+
+\paragraph{Two further digits.}
+Computations suggest that the two formulas of the theorem both hold modulo $p^{3r+3}$ when $c$ is replaced by $U_2(N)/N$. For $p=5,7,11$ and $r=2$ the common scalar $-U_2(N)/(2N)$ is $78,76,1161$ modulo $125,343,1331$, respectively. This stronger assertion would settle the stated higher-level linear conjectures.
+
+\paragraph{Sources.}
+[1] \emph{Supercongruences for Legendre rows and diagonals}, companion note, 29 November 2026, Theorem 1.
+
+\smallskip\noindent[2] Dominic A. Dabish, \emph{Both supercongruences for every row of Bala's Legendre array} and \emph{Universal prime-level Legendre-row defect}, 27 November 2026. \href{https://github.com/DomTheDeveloper/math/issues/127}{Dated record and proofs}. The author identifies the higher towers as open.
+
+\smallskip\noindent[3] Armin Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra \& Number Theory 8 (2014), 1985--2008. \url{https://arxiv.org/abs/1401.0854}
+
+\smallskip\noindent[4] Peter Bala, OEIS \href{https://oeis.org/A364118}{A364118}, \href{https://oeis.org/A364119}{A364119}, and \href{https://oeis.org/A364300}{A364300}, 2023. The separate classical Ap\'ery combination \href{https://oeis.org/A212334}{A212334} has a \href{https://github.com/tanclary/oeis-a212334-palomar}{formal proof by Tanner Clary}.
+\end{document}

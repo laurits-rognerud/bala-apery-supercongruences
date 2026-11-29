@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[x11names]{xcolor}
+\usepackage[colorlinks=true,urlcolor=RoyalBlue4,linkcolor=black,citecolor=RoyalBlue4]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Arithmetic progression hitting sets}\rhead{29 November 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\I}{\{1,\ldots,N\}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Exact hitting numbers near the square-root scale}
+\author{}\date{29 November 2026}
+\begin{document}
+\maketitle\vspace{-2.2em}
+\begin{abstract}
+Let $\tau_k(N)$ be the minimum number of points hitting every $k$-term arithmetic progression in $\{1,\ldots,N\}$. For a sufficiently large prime $p$, put $k=p+e$ and $N=p(k-1)+t$, with $t\ge1$. If $p$ is the largest prime at most $k$ and $e+t+2\le\frac1{100}\sqrt{p/\log p}$, we obtain $\tau_k(N)=k+t-1$ for $e=0$ and $\tau_k(N)=k+t-3$ for $e\ge1$. We also identify the residue class carrying almost all points of every minimum hitting set. The proof extends the row and missing-site arguments used for two earlier mixed van der Waerden conjectures.
+\end{abstract}
+
+\section{The exact value and the extremizers}
+All progressions have integer common difference $d>0$. The complement of a smallest hitting set is a largest progression-free subset, so $r_k(N)=N-\tau_k(N)$. In the mixed colouring formulation, $w_2(k;r)$ is the first $N$ for which $\tau_k(N)\ge r$. An avoiding colouring assigns at most one point to each of the first $r-1$ colours and leaves the remaining points for the last colour.
+
+\begin{theorem}\label{main}
+There exists an absolute $p_0$ with the following property. Let $p\ge p_0$ be prime, let $e\ge0$ and $t\ge1$ be integers, and put $s=e+t+2$. Assume $p$ is the largest prime at most $k=p+e$ and
+\[
+ s\le \frac1{100}\sqrt{\frac{p}{\log p}},\qquad N=p(k-1)+t.
+\]
+With natural logarithms,
+\[
+ \tau_k(N)=\begin{cases}k+t-1,&e=0,\\ k+t-3,&e\ge1.\end{cases}
+\]
+Call a residue class modulo $p$ long if it has $k$ representatives in $\I$. Every minimum hitting set has a class $c$ with the following structure. When $e=0$ it contains all the sites of $c$. When $e\ge1$ it contains precisely the interior sites of $c$, obtained by removing the first and last sites. In either case, outside $c$ it contains exactly one point in each long class other than $c$, and no others.
+\end{theorem}
+
+For fixed offsets this determines an interval of mixed van der Waerden numbers. For $t\ge2$, apply the theorem at $t-1,t$. If $r=k+t-1$ for $e=0$, or $r=k+t-3$ for $e\ge1$, then $w_2(k;r)=p(k-1)+t$. In particular $t=3$ and $e=0,2$ recover the eventual cases of Conjectures 4.2 and 4.1 of Maran, Reddy, Sharma and Tripathi \cite{mrst}. The complete versions of both conjectures, including small cases, were previously reported in the November 2026 research release \cite{release}. The varying $e,t$ and the characterization in Theorem~\ref{main} are the results addressed here. The fixed-$k$ asymptotic question in Erd\H{o}s problem 142 concerns another parameter range.
+\section{A long run forces a prime step}
+There are $p-1$ complete rows of $k$ successive integers, followed by a partial row of length $e+t$. Each complete row contains a mark of any hitting set. If some run of $m$ consecutive complete rows each has just one mark, write the marks $y_0<\dots<y_{m-1}$. Any $h$ adjacent rows in the run contain $kh$ integers. They split into $h$ progressions of length $k$ and step $h$, so their $h$ marks give a complete residue system modulo $h$. Sliding this window shows $y_{i+h}\equiv y_i\pmod h$ whenever both indices exist. The offsets of successive marks within their respective rows are nonincreasing, since a gap larger than $k$ would leave $k$ consecutive integers unmarked.
+
+We use the affine rigidity of Korsky \cite[Lemmas 2.1 and 2.2]{korsky}. A singleton run with the preceding properties and $m\ge C_0(\log k)^{12}$ has constant step $q$ satisfying
+\[
+ 0\le k-q\le (k-1)/(m-1).
+\]
+The result is local to the run. Its proof uses its offsets and its sliding residue windows, which hold on the present board. Section~\ref{elementary} gives an alternative proof sufficient here.
+
+Let $H$ be any hitting set of size at most the value claimed in Theorem~\ref{main}. Write $a=|H|-(p-1)$, so $0\le a\le s-2$. At most $a$ full rows have multiple marks. The remaining full rows form at most $a+1$ runs, so one has length $m\ge(p-1-a)/(a+1)\ge p/(2s)$. Uniformly over the claimed range and sufficiently large $p$, we have $m>5\sqrt{k}$, $m>C_0(\log k)^{12}$ and $(k-1)/(m-1)\le4s$. The step $q$ of this run therefore satisfies $p-4s\le q\le k$.
+
+If $q>p$, the prime hypothesis makes it composite. A prime divisor $\ell\le\sqrt{k}<m$ makes $\ell$ consecutive marks congruent modulo $\ell$, contradicting the window property. If $q<p$, then $kq\le k(p-1)\le N$, so every class modulo $q$ contains a full $k$-term progression and must be marked. The $m$ run marks occupy one class. Hence
+\[
+ m\le |H|-q+1\le p+s-(p-4s)+1=5s+1,
+\]
+whereas $p/(2s)>5s+1$. Thus $q=p$. Let $c$ be the residue of the run, let $f$ be its first mark and let $T=f+(m-1)p$ be its last.
+
+\section{Extending the run and counting}
+Call a site $x$ of $c$ required if $e=0$, or if $e\ge1$ and both $x-p$ and $x+p$ belong to the board. We show that all required sites are marked. This extends the nearest-missing-site argument of \cite[Sections 3 and 4]{release} with a variable surplus $a$.
+
+Suppose a required site is missing to the left of $f$, and take the largest such $x$. All sites of $c$ in $(x,T]$ are marked. Indeed, sites between $x$ and the run are interior, and the run marks every site of $c$ between its endpoints. Moreover $T-x\ge mp$. Put $D=\lfloor p/(4s)\rfloor$. For every $1\le d\le D$, take the $k$ sites
+\[
+ x+jd,\qquad -e\le j\le p-1.
+\]
+They lie on the board. The right end is at most $T$ because $D\le m$, and the left extension is zero for $e=0$ and at most $eD\le p$ for an interior $x$. As $0\le e<p$ and $1\le d<p$, the unique site of $c$ in this progression is $x$.
+
+Reserve one mark per complete row, choosing the representatives simultaneously for all $d$. For every complete row met by $(x,T]$ strictly beyond the row containing $x$, reserve a mark of $c$. Such a row either contains $T$ or lies wholly in $(x,T]$ and has length $k\ge p$. In every other full row reserve any mark. The portion $[x-eD,x]$ meets at most one preceding row in addition to the row containing $x$. Hence at most two reserved marks could hit any of the progressions, and the rest of the possible hits come from the $a$ unreserved marks. For a missing required site to the right of the run, take the smallest such $x$, and use $x-jd$ with the same index range. In the original row partition, rows on the way toward $f$ again have marked column representatives, and $[x,x+eD]$ reaches at most one row beyond the row of $x$. A missing site in the partial row causes no difficulty since every mark there is unreserved.
+
+In either direction all $D$ progressions would have to draw their hits from a single set of at most $a+2\le s$ points $z$. Each successful hit implies $d\mid |z-x|$. The differences are nonzero, so
+\[
+ \lcm(1,\ldots,D)\mid\prod_z |z-x|\le N^s .
+\]
+For $D\ge2$, $\lcm(1,\ldots,D)\ge2^{D-2}$. To see this, put $u=\lfloor(D-1)/2\rfloor$. The positive integral of $x^u(1-x)^u$ on $[0,1]$ is at most $4^{-u}$. On expanding the integrand its denominator divides $\lcm(1,\ldots,2u+1)$, so that least common multiple is at least $4^u\ge 2^{D-2}$. Now $D-2\ge p/(5s)$ and $N\le2p^2$ for sufficiently large $p$. Since $s^2\log p\le p/10000$, we have $(D-2)\log 2>s\log N$, a contradiction.
+
+Exactly the classes $1,\ldots,t$ are long. Every other class has $k-1$ sites. Each long class is itself a $k$-term progression and needs a mark. If $e=0$, the marked sites of $c$ together with one mark in each other long class give at least $k+t-1$ marks, whether $c$ is long or short. For $e\ge1$, removing two endpoints from that count gives $k+t-3$. Equality forces the structure asserted in Theorem~\ref{main}.
+
+\paragraph{Constructions.}
+When $e=0$, mark $p,2p,\ldots,(k-1)p$ and the last $t$ sites. An avoiding progression would have to lie in $[1,p(k-1)]$, where its step is less than $p$, so its $p$ terms cover every class modulo $p$.
+When $e\ge1$, mark $1+ip$ for $1\le i\le k-2$, together with $p(k-1)+2,\ldots,p(k-1)+t$. Any avoiding progression lies in $[1,p(k-1)+1]$, with step $d\le p$. For $d=p$, only start 1 fits and the progression contains the marked interior of class 1. For $d<p$, the first $p$ terms cover every class modulo $p$. If the class-1 term is unmarked, it is one of the two extreme sites of the interval. It must be an endpoint of the progression, and shifting $p$ steps inward stays on the progression. The resulting class-1 site cannot be the opposite extreme, since that would give $d=k-1\ge p$. It is therefore marked. These constructions have the claimed cardinalities.
+
+\section{A short substitute for the affine rigidity input}\label{elementary}
+Here $m>5\sqrt{k}$ suffices, allowing a direct argument that also checks the application of Korsky's stronger lemma. Index the offsets $u_i$ from $0$ to $m-1$. They take values in $[0,k-1]$, and $i-j$ divides $u_i-u_j$ by the window property. Put $L_j=\lcm(1,\ldots,j)$ and $L_0=1$. In Newton interpolation write
+\[
+ u_i=\sum_{j=0}^i b_j\binom{i}{j},\qquad b_j=\Delta^j u_0 .
+\]
+Then $L_j\mid b_j$. Here are details of this divisibility. The integer-valued polynomial $L_j\binom{x}{j}$ preserves congruences at nonnegative integers. In fact, for $h>0$ the difference of its values at $x+h,x$ expands by Vandermonde into terms containing $L_j\binom{h}{v}$ for $1\le v\le j$. These are divisible by $h$, since $v\binom{h}{v}=h\binom{h-1}{v-1}$ and $v\mid L_j$ (terms with $v>h$ vanish). Inductively subtract the Newton terms of degree below $j$ from the offset sequence. The remainder still preserves congruences, is zero at $0,\ldots,j-1$, and takes the value $b_j$ at $j$. Comparing with $j-h$ shows $h\mid b_j$ for every $h\le j$.
+
+The prime number theorem gives $\log L_j=(1+o(1))j$. Since $|b_j|\le 2^j k$, there is an absolute $C$ such that $b_j=0$ for all $j>C\log k$. Thus the run agrees with a polynomial $P$ of degree $b=O(\log k)$. If $b\ge2$, put $h=\lfloor(m-1)/b\rfloor$. The leading coefficient of $P$ is the nonzero integer $b_b$ divided by $b!$. Taking the $b$th difference at spacing $h$ yields
+\[
+ h^b \le |h^b b_b|=|\Delta_h^bP(0)|\le 2^b k,
+ \qquad m\le b(2k^{1/b}+1)+1 .
+\]
+For $b=2$ this is at most $4\sqrt{k}+3$; for $b\ge3$ it is $O(k^{1/3}\log k)=o(\sqrt{k})$. Both contradict $m>5\sqrt{k}$ for sufficiently large $k$. The offsets are consequently affine. Their monotonicity and range give $0\le k-q\le(k-1)/(m-1)$ for the common step of the marks.
+
+\begin{thebibliography}{9}
+\bibitem{mrst} K. Maran, S. P. Reddy, D. Sharma and A. Tripathi, \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{Some results on a class of mixed van der Waerden numbers}, Rocky Mountain Journal of Mathematics 48 (2018), 885--904.
+\bibitem{korsky} S. Korsky, \href{https://arxiv.org/abs/2606.01780}{Hitting arithmetic progressions at the square-root scale}, arXiv:2606.01780v2 (2026).
+\bibitem{release} hrishikeshio and credited contributors, \href{https://github.com/hrishikeshio/mixed-van-der-waerden-proofs/releases/tag/v1.0.0}{Mixed van der Waerden proofs, release v1.0.0} (November 2026), Sections 2--4 and contribution record. See also \href{https://github.com/lefttosolve2/open-math-agents/issues/40300}{catalogue request 40300}.
+\end{thebibliography}
+\end{document}

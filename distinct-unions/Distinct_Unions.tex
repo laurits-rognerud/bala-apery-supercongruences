@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{noitemsep,topsep=4pt}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{Distinct unions of disjoint pairs\\when the uniformity grows}
+\author{Research note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $g_k(n)$ be the largest number of $k$-subsets of an $n$-element set for which no two different unordered pairs of disjoint members have the same union. We prove Füredi's exact formula throughout a simultaneous range of $n$ and $k$. For each $0<c<\tfrac12\sqrt{\log 4}$, all sufficiently large $k$ and every $2k\le n\le k\exp(c\sqrt{k\log k})$, the maximum is $\binom{n-1}{k-1}+\lfloor(n-1)/k\rfloor$. We describe all extremizers. The proof combines the Das--Tran stability theorem for intersecting families with two counts using the largest intersection outside a star.
+\end{abstract}
+
+\section{The result}
+
+Write $[n]=\{1,\ldots,n\}$ and let $\binom ab$ count the $b$-element subsets of an $a$-element set. A family $\F\subseteq\binom{[n]}k$ is \emph{admissible} if the map $\{A,B\}\mapsto A\cup B$ is injective on its unordered pairs of disjoint members. Let $g_k(n)$ be the maximum cardinality of such a family. The threshold forcing a repeated union in Erdős problem~\#643 is $g_k(n)+1$. All logarithms are natural, and $\lfloor x\rfloor$ is the largest integer at most $x$.
+
+\begin{theorem}\label{thm}
+Fix $0<c<\tfrac12\sqrt{\log4}$. There exists an integer $k_0(c)$ such that for every integer $k\ge k_0(c)$ and every integer
+\[
+  2k\le n\le k\exp\!\big(c\sqrt{k\log k}\big),
+\]
+we have
+\[
+ g_k(n)=S+q,\qquad S=\binom{n-1}{k-1},\qquad q=\floor{\frac{n-1}{k}}.
+\]
+For $n>2k$ every extremizer has one of the following descriptions, up to relabeling.
+\begin{enumerate}[label=(\roman*)]
+\item Take the full star through a vertex $v$ and $q$ pairwise disjoint $k$-sets avoiding $v$.
+\item If $k$ divides $n$, take $q+1$ outside sets with exactly one intersecting pair $A,B$, meeting at a single point $x$. Add the full star at $v$, omitting the member $\{v\}\cup(A\setminus\{x\})$.
+\end{enumerate}
+At $n=2k$, the extremizers contain both sets from one complementary pair, and exactly one set from every other complementary pair.
+\end{theorem}
+
+Füredi gave construction (i)~\cite{Furedi}. For each fixed $k\ge4$, Huang, Ma and Yang prove the same formula and classify the extremizers for all sufficiently large $n$ depending on $k$~\cite{HMY}. For $k=3$, Zhang proves $g_3(n)\le\binom n2$ for every $n$, with equality for $n\ge5$ congruent to $1$ or $5$ modulo $20$~\cite{Zhang}. Theorem~\ref{thm} gives a range that starts at $n=2k$ and is uniform as $k$ increases. The proof gives no numerical value for $k_0(c)$ or optimality claim for $c$.
+
+When $n=2k$, each disjoint pair consists of complementary sets and has union $[n]$. An admissible family can therefore fill at most one complementary pair, proving both statements at that endpoint. Suppose now that $n>2k$. Construction (i) works because a $2k$-set containing $v$ contains at most one full matching block, and a union of two matching blocks determines both. For construction (ii), a repeated union containing $v$ must use the intersecting outside members $A,B$. Only $A\cup B\cup\{v\}$ can occur, and its specified complement is missing. A union avoiding $v$ determines its two outside members from their private vertices. The second construction exists when $n=(q+1)k$. Start with $q+1$ disjoint labeled $k$-sets and identify one vertex in the first set with one in the second. This uses exactly $n-1$ vertices outside $v$.
+
+\section{Outside sets and missing star members}
+
+Fix an admissible $\F$ and a vertex $v$. The star at $v$ consists of all $S$ members of $\binom{[n]}k$ containing $v$. Call a member of $\F$ avoiding $v$ an \emph{outside set}. A \emph{hole} is a member of the star absent from $\F$. Let $m$ and $h$ be the numbers of outside sets and holes respectively, and write $s=n-2k$.
+
+\begin{lemma}\label{lemcounts}
+If outside sets $A,B$ intersect in $a\ge1$ points, then $h\ge\binom{s+a-1}{s}$. If $r$ is the maximum intersection size of two distinct outside sets, then
+\[
+ m\le P:=\binom{n-1}{r+1}\bigg/\binom{k}{r+1}.
+\]
+\end{lemma}
+\begin{proof}
+There are $\binom{s+a-1}{s}$ sets $U$ of size $2k$ containing $A\cup B\cup\{v\}$. Each $U$ forces a hole among $U\setminus A$ and $U\setminus B$. Within either list the complements are distinct as $U$ varies. The two lists are disjoint because a complement of $A$ omits $A\setminus B$, whereas a complement of $B$ contains it. Different $U$ therefore force different holes. For the second inequality, each $(r+1)$-subset of the $n-1$ vertices avoiding $v$ belongs to at most one outside set.
+\end{proof}
+
+\begin{lemma}\label{lemlow}
+Suppose $r\le k/3$ and $m-h\ge q$. Then $m-h=q$. If $s\ge2$ and $k\ge3$, the family is of type (i) or (ii) in Theorem~\ref{thm}.
+\end{lemma}
+\begin{proof}
+Mark an outside set $A$ if some hole $M$ satisfies $|A\cap(M\setminus\{v\})|\ge k-r$. A hole can mark at most one outside set because two such sets would intersect in at least $2(k-r)-(k-1)>r$ points. For every intersecting pair of outside sets, each completion $U$ from Lemma~\ref{lemcounts} forces a hole marking one endpoint. For example, if $U\setminus A$ is missing then it contains $B\setminus A$, of size at least $k-r$. Thus the unmarked outside sets form a matching. At least $m-h$ sets are unmarked, and such a matching has size at most $q$ because it lies on $n-1$ vertices. Equality follows. Each hole marks one set and different holes mark different sets, as any failure of this bijection would leave more than $q$ sets unmarked.
+
+Any intersecting pair of size $a$ now forces $\binom{s+a-1}{s}$ holes, all marking one of its two endpoints. Hence $\binom{s+a-1}{s}\le2$. For $s\ge2$ this gives $a=1$. Let $d_x$ be the number of outside sets through an outside vertex $x$. For every pair of these sets the intersection is $\{x\}$. At least one of the two sets, say $A$, must have $\{v\}\cup(A\setminus\{x\})$ missing, by taking $U=A\cup B\cup\{v\}$. Thus at least $d_x-1$ of the sets through $x$ require their associated hole. The holes associated to different choices of $(A,x)$ are distinct since equality for distinct $A$ would force an intersection of $k-1>1$ points. On summing over the vertices used by outside sets we obtain
+\[
+ h\ge mk-\left|\bigcup_{A\text{ outside}}A\right|\ge mk-(n-1).
+\]
+Since $m=q+h$ and $n-1\le(q+1)k-1$, this gives $h(k-1)\le k-1$. If $h=0$ the outside sets form a matching. If $h=1$, write the hole as $\{v\}\cup Q$. Some outside sets intersect since $m=q+1$. For every intersecting pair, one endpoint equals $Q\cup\{x\}$, where $x$ is its intersection point with the other endpoint. At most one outside set can contain $Q$, since $|Q|=k-1>1$. All intersecting pairs therefore use this same endpoint and intersection point. There can be only one other endpoint, as two others would intersect one another there. The outside sets use exactly $(q+1)k-1$ vertices, which forces $n=(q+1)k$. This is (ii).
+\end{proof}
+
+\section{Obtaining a star by stability}
+
+For the upper bound it suffices to exclude admissible families of size $S+q+1$, since admissibility is hereditary. For classification we also consider size $S+q$. In both cases write $|\F|=S+d$, where $d\in\{q,q+1\}$. Put
+\[
+ T=\binom{n-k-1}{k-1},\qquad D=\binom{n}{2k},\qquad R=D/T.
+\]
+Each disjoint pair has a different $2k$-set as its union, so there are at most $D$ such pairs.
+
+We use Theorem 1.2 of Das and Tran~\cite{DT}, in its single-star case. For an absolute constant $C$, if $n>2k$, a family of exactly $S$ sets has at most $\beta ST$ disjoint pairs, and $\beta\le(n-2k)/((20C)^2n)$, then its symmetric difference from a full star has size at most $2C\beta nS/(n-2k)$. These are their parameters $\ell=1$, $\alpha=0$. Apply this to any size-$S$ subfamily with
+\begin{equation}\label{eqbeta}
+ \beta=\frac{D}{ST}=\frac{n(n-k)}{k^2\binom{2k}k}.
+\end{equation}
+Uniformly on the range of Theorem~\ref{thm}, this is $\exp(-k\log4+o(k))$, while $(n-2k)/n\ge1/(2k+1)$ for $n>2k$. Choosing the resulting star and restoring the discarded members gives
+\begin{equation}\label{eqstar}
+ m-h=d,\qquad m\le d+2C(n/s)R,\qquad
+ R=\prod_{j=1}^s\frac{2k+j}{k+j-1}.
+\end{equation}
+We show that a sequence of exceptions to the theorem with $k\to\infty$ is impossible. Along a subsequence, the ratio $n/k$ either has a finite limit or tends to infinity. Every estimate below is along such a sequence.
+
+\section{Bounded ratios}
+
+\paragraph{When $s=1$.} Equation~\eqref{eqstar} gives $m=O(k)$, where $O$ bounds the ratio by an absolute constant in this case. Each outside set is disjoint from exactly $k$ members of the full star. In the bipartite disjointness graph between outside sets and holes, two outside sets have at most one common hole-neighbor. Indeed, on the $2k$ vertices avoiding $v$, their union has at least $k+1$ points. A common star neighbor would need $k-1$ points from the at most $k-1$ remaining vertices. Writing $e$ for the number of edges of this bipartite graph, counting pairs of neighbors and applying Cauchy--Schwarz gives $e^2\le he+hm(m-1)$, hence $e\le h+m\sqrt h\le m(1+\sqrt m)$. There are at least $mk-e$ disjoint pairs in $\F$, whereas $D=2k+1$. Thus
+\[
+ m(k-1-\sqrt m)\le2k+1.
+\]
+As $m=O(k)$, this implies $m\le2$ for all sufficiently large $k$. Here $q=2$ and $d\ge2$, so $m=2$, $h=0$. Lemma~\ref{lemcounts} forces the outside sets to be disjoint.
+
+\paragraph{When $s\ge2$ and $s/k\to0$.} Lemma~\ref{lemlow} settles the case $r\le k/3$. Otherwise write $x=k/s\to\infty$. We have $r-1\ge k/4$ for large $k$. From Lemma~\ref{lemcounts},
+\[
+ h\ge \binom{s+r-1}{s}\ge(x/4)^s.
+\]
+Each factor in~\eqref{eqstar} is at most $2+1/k$, so $m=O(x2^s)$. For $x\ge8$ and $s\ge2$, $(x/4)^s/(x2^s)\ge x/64\to\infty$, contradicting $h<m$.
+
+\paragraph{When $n/k\to b$ with $2<b<\infty$.} We may assume $r>k/3$ and take a subsequence with $r/k\to\rho\in[1/3,1]$. To compare binomial growth rates, put $f(x)=x\log x$ for $x>0$ and $f(0)=0$, and set
+\[
+ J(t)=f(b)-f(b-t)+f(1-t),\quad
+ G(t)=f(b-2+t)-f(b-2)-f(t),\quad
+ u=J(1)-\log4.
+\]
+By Stirling's formula, the limits of the logarithms of $P$, $\binom{s+r-1}s$, and $R$, each divided by $k$, are respectively $J(\rho)$, $G(\rho)$ and $u$. For the last limit use $R=S\beta$ and~\eqref{eqbeta}. Since $b>2$ we have $u>0$ because $b\mapsto f(b)-f(b-1)$ increases and equals $\log4$ at $b=2$. The hypotheses of Lemma~\ref{lemcounts} and~\eqref{eqstar}, with $n/s=O(1)$ and $d=O(1)$, force
+\begin{equation}\label{eqimpossible}
+  G(\rho)\le\min\{J(\rho),u\}.
+\end{equation}
+
+Set $z=(b-2)/(b-1)$. Since $b-2=(b-1)z$, one has $G(z)=zJ(1)$. The function $J$ is strictly convex on $(0,1)$ and $J(0)=0$, giving $G(z)>J(z)$. Also
+\[
+ (G-J)'(t)=\log\frac{(b-2+t)(1-t)}{t(b-t)}.
+\]
+Its sign changes once, from positive to negative, at $(b-2)/(2b-3)$. As $(G-J)(0)=0$, we have $G(t)>J(t)$ for all $0<t\le z$. Finally, the derivative with respect to $b$ of $J(1)/(b-1)$ is $-\log b/(b-1)^2$, and this ratio equals $\log4$ at $b=2$. Hence $G(z)=J(1)-J(1)/(b-1)>u$. Because $G$ increases, $G(t)>u$ for $z\le t\le1$. This contradicts~\eqref{eqimpossible}.
+
+\section{Unbounded ratios}
+
+Let $b=n/k\to\infty$ and $L=\log b$. We have $L\to\infty$ and $L\le c\sqrt{k\log k}=o(k)$. Here $o(k)$ denotes a quantity whose ratio to $k$ tends to zero. The product for $R$ in~\eqref{eqstar} increases with $s$, and at $s=k$ its $k$th root tends to $27/16$ by Stirling's formula. Thus $R$ absorbs $d\le b+1=\exp(o(k))$. As $n/s\to1$, we obtain $m=O(R)$.
+
+Assume $r>k/3$, the alternative being settled by Lemma~\ref{lemlow}. Put $t=k-r\ge1$. Lemma~\ref{lemcounts} gives
+\begin{equation}\label{eqBP}
+ B:=\binom{n-k-t-1}{k-t-1}\le h<m\le P.
+\end{equation}
+The ratio $B/T$ is a product of $t$ factors $(k-1-j)/(n-k-1-j)$ for $0\le j<t$. Each factor is at least $1/(3b)$. We also have
+\[
+ \frac{T}{R}=\frac{T}{S}\binom{2k}{k}\frac{k^2}{n(n-k)}.
+\]
+Each of the $k-1$ factors in $T/S$ has the form $1-k/(n-1-j)$, $0\le j<k-1$. It follows that $\log(T/S)\ge-O(k/b)$. Since $L=o(k)$, Stirling's formula gives $\log(T/R)\ge(\log4-o(1))k$. Now $B=O(R)$ and $B/T\ge(3b)^{-t}$ imply
+\begin{equation}\label{eqt}
+ t\ge (\log4-o(1))\,k/L.
+\end{equation}
+
+For nonnegative integer $j$, write $(y)_j=y(y-1)\cdots(y-j+1)$, with $(y)_0=1$. Direct cancellation gives the exact identity
+\[
+ \frac{B}{P}=\frac{k(k-1)}{(n-1)(n-2)}\binom{k-2}{t-1}
+ \frac{(n-2k+r-1)_{r-1}}{(n-3)_{r-1}}.
+\]
+The last product has at most $k$ factors each at least $1-O(1/b)$, while the first factor has logarithm $-2L+O(1)$. Both indices $t-1$ and $r-1=(k-2)-(t-1)$ are at least $(\log4-o(1))k/L$, by~\eqref{eqt} and $r>k/3$. Binomial coefficients increase to their central index and are symmetric, so applying $\binom{K}{j}\ge(K/j)^j$ at the lower index yields
+\[
+ \log\binom{k-2}{t-1}\ge(\log4-o(1))\,\frac{k\log L}{L}.
+\]
+Integer rounding has vanishing relative effect since $k/L\to\infty$. Consequently,
+\[
+ \log(B/P)\ge(\log4-o(1))\frac{k\log L}{L}-2L-O(k/b).
+\]
+The term $k/b$ is $o(k\log L/L)$ because $b=e^L$. The function $x^2/\log x$ increases for large $x$. At $x=c\sqrt{k\log k}$ it is $(2c^2+o(1))k$. Hence $2L\le(4c^2+o(1))k\log L/L$. Our strict assumption $4c^2<\log4$ forces $B>P$, contradicting~\eqref{eqBP}. All possible sequences of exceptions have been excluded, proving Theorem~\ref{thm}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{Furedi} Z. Füredi, Hypergraphs in which all disjoint pairs have distinct unions, \emph{Combinatorica} \textbf{4} (1984), 161--168. \href{https://doi.org/10.1007/BF02579216}{doi:10.1007/BF02579216}.
+\bibitem{DT} S. Das and T. Tran, Removal and stability for Erdős--Ko--Rado, \emph{SIAM Journal on Discrete Mathematics} \textbf{30} (2016), 1102--1114, Theorem 1.2. \href{https://arxiv.org/abs/1412.7885}{arXiv:1412.7885}.
+\bibitem{HMY} H. Huang, J. Ma and T. Yang, Extremal hypergraphs without generalized 4-cycles (2026). \href{https://arxiv.org/abs/2609.37744}{arXiv:2609.37744}.
+\bibitem{Zhang} L. Zhang, Extremal 3-uniform hypergraphs without generalized 4-cycles (2026). \href{https://arxiv.org/abs/2610.34038}{arXiv:2610.34038}.
+\end{thebibliography}
+\end{document}

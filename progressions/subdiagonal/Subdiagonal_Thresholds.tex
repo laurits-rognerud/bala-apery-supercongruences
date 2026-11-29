@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Mixed van der Waerden numbers below the diagonal}
+\author{}\date{29 November 2026}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+Let $p$ be the largest prime at most $k$, and write $e=k-p$. For sufficiently large $k$ and $10\sqrt{k}\le r\le k-2$, we prove $w_2(k;r)=rp+2e$ when $e\ge2$ and $re^2\log k\le10^{-4}k^2$. The preceding interval has a unique hitting set of $r-1$ points. A second formula applies when $r-1$ disjoint rows of length $k$ fit in the critical interval. Together the results give all values for $2\le r\le k-2$ if $e\le10^{-2}\sqrt{k/\log k}$. Without a prime-gap hypothesis, they give every $2\le r\le k^{19/40}$ and every $10\sqrt{k}\le r\le 10^{-4}k^{19/20}/\log k$. We also obtain $w_2(p+2;p-1)=p(p-1)+4$ for every odd prime $p$ with $p+2$ composite. These ranges extend sufficient conditions of Landman, Robertson and Culver for equality in their mixed van der Waerden bounds.
+\end{abstract}
+
+Write $[N]=\{1,\ldots,N\}$ and let $\tau_k(N)$ be the minimum size of a set meeting every positive-step $k$-term arithmetic progression in $[N]$. The mixed van der Waerden number $w_2(k;r)=w(k,2,\ldots,2;r)$ is the first $N$ such that $\tau_k(N)\ge r$. Indeed, each colour required to avoid a two-term progression can occur only once.
+
+\begin{theorem}\label{main}
+Let $k$ be sufficiently large, let $p$ be the largest prime at most $k$, and let $e=k-p$. Suppose
+\[
+10\sqrt{k}\le r\le k-2,\qquad re^2\log k\le10^{-4} k^2.
+\]
+Then
+\[
+w_2(k;r)=
+\begin{cases}
+rp,&e=0,\\
+rp+1,&e=1,\\
+rp+2e,&e\ge2.
+\end{cases}
+\]
+For $e\ge2$, the unique set of at most $r-1$ points meeting every $k$-term progression on $[rp+2e-1]$ is
+$\{e+ip:1\le i\le r-1\}$.
+\end{theorem}
+
+Landman, Robertson and Culver~\cite[\S3]{lrc} established the first two formulas when $r<p$. For $r<p$ in our parameter range their integer $j$ is $e$, because each integer in $(p,k]$ is composite and has a prime factor at most $\sqrt{k}<r$. If $r$ is prime, their alternative parameter $\ell$ cannot be smaller than $e$, since an integer in $(p,k]$ with greatest common divisor $r$ with the primorial of $r$ would have all its prime factors at least $r>\sqrt{k}$ and would therefore have to be prime. Their general lower bound for $e\ge2$ is consequently $rk-e(r-2)=rp+2e$. Their sufficient conditions for equality include $e=2$ with $k\ge2r-3$, and more restrictive size conditions for larger $e$. They asked how much these conditions could be weakened. For instance, take a large prime $p\equiv1\pmod3$, $k=p+2$ and $r=p-1$. Their composite-$r$ case gives the lower bound, while Theorem~\ref{main} gives equality $w_2(p+2;p-1)=p(p-1)+4$. Sim, Tan and Wong~\cite[\S2.2]{stw} give exact general results for the values $rk$ and certain $r(k-1)+1$. Maran, Reddy, Sharma and Tripathi~\cite{mrst} study the complementary range $k\le r$.
+
+\section{Forcing a residue class}
+The following argument combines Korsky's affine singleton-run lemma~\cite{kor} with the nearest missing site construction of~\cite[\S\S3--4]{release}. The constants below leave room for both the number of colours and the prime gap to vary.
+
+\begin{lemma}\label{run}
+Under the assumptions of Theorem~\ref{main}, suppose $rp\le N\le rp+2e$ and $H\subseteq[N]$ consists of $r-1$ points meeting every $k$-term progression. There is a prime $g\le p$ and a class modulo $g$ whose sites in $[N]$, apart from possibly its two extreme sites, all lie in $H$. If $g=k$, both extreme sites lie in $H$ as well.
+\end{lemma}
+\begin{proof}
+Set $b=\lfloor N/k\rfloor$. Each of the first $b$ disjoint rows of $k$ integers contains a point of $H$. The surplus $a=r-1-b$ satisfies $0\le a\le re/k$. At most $a$ rows contain more than one point. Removing these divides the remaining rows into at most $a+1$ runs. The longest run of singly occupied rows has length
+\[
+ m\ge\frac{r-1-2a}{a+1}\ge\frac{0.9r}{A},
+ \qquad A=1+\frac{re}{k}.
+\]
+The last inequality holds uniformly for sufficiently large $k$, since $r\ge10\sqrt{k}$ and $a/r\le e/k=o(1)$. Here $e/k\le10^{-2}/\sqrt{r\log k}$. In particular $r/A\gg\sqrt r$, so $m\gg k^{1/4}$.
+
+In a window of $h$ such rows there are $kh$ consecutive integers split into $h$ disjoint $k$-term progressions of step $h$. The marks in the window therefore represent all classes modulo $h$. Consecutive marks have gap at most $k$. Korsky's Lemma~2.2 applies to precisely these local properties when $m\ge C(\log k)^{12}$, which holds here. Its proof uses only the offsets in the run and the window condition. Thus the marks have common step $g$, and the offsets within the rows are nonincreasing. They give
+\[
+ 0\le \delta:=k-g\le\frac{k-1}{m-1}\le\frac{2kA}{r}.
+\]
+In particular $g>k/2$. Every prime divisor of $g$ exceeds $m$. Indeed, a divisor $\ell\le m$ would make the marks of $\ell$ rows all congruent modulo $\ell$, contradicting the window condition.
+
+Let $c$ be the class of the run, and call an occurrence of $c$ required if $\delta=0$ or if it has both a predecessor and a successor of distance $g$ in $[N]$. Suppose a required site is missing to the left of the run. Choose the largest such $x$ and let $T$ be the run's last site. All occurrences of $c$ in $(x,T]$ are marked, and $T-x\ge mg$. Put $D=\lfloor r/(8A)\rfloor$. For each $d\le D$, $d\ge1$, use the progression
+\[
+ x+jd,\qquad -\delta\le j\le g-1 .
+\]
+We have $D\le m$, $\delta D\le k/4<g$ and $D<g$. Its long end is at most $T$. Its short end fits since $x-g\ge1$ when $\delta>0$. Since $d\le m$, the preceding divisor bound gives $\gcd(d,g)=1$. The $k$ terms therefore contain only one site in $c$, namely $x$.
+
+Reserve one mark in each complete row. Every such row encountered strictly beyond the row of $x$ towards $T$ has a marked site in $c$ because it either contains $T$ or lies wholly in $(x,T]$ and has length $k\ge g$. Reserve such a site in those rows. Apart from the $a$ unreserved marks, only the representative of the row of $x$ and that of the immediately preceding row can meet the displayed progressions, since $\delta D<k$. The same reasoning applies to a missing site on the right by reversing direction in the same row partition. Marks in a partial row are already counted in $a$.
+
+In either case, every integer $1\le d\le D$ must divide one of at most $a+2$ nonzero differences $z-x$, independently chosen from the same collection of marks. Thus $\lcm(1,\dots,D)\le N^{a+2}$. The bound $\lcm(1,\dots,D)\ge2^{D-2}$ follows by multiplying the positive integral $\int_0^1 t^h(1-t)^h\,dt$ by that least common multiple, where $h=\lfloor(D-1)/2\rfloor$. Expansion gives a positive integer after multiplication, and the integral is at most $4^{-h}$. Now $D-2\ge r/(9A)$ for large $k$, $a+2\le 2A$, and $N\le 2k^2$. Uniformly,
+\[
+ \frac{A^2}{r}=\frac1r+\frac{2e}{k}+\frac{re^2}{k^2}
+ \le \frac{10^{-4}+o(1)}{\log k}.
+\]
+It follows that $(D-2)\log2>(a+2)\log N$, a contradiction. Thus every required site is marked.
+
+It remains to identify $g$ as a prime. At least $\lfloor N/g\rfloor-2$ sites of its column are marked, so at most
+\[
+ r+1-\lfloor N/g\rfloor\le r+2-N/k\le 2+re/k=A+1
+\]
+marks lie outside the column. If $g$ is composite, its smallest prime divisor $\ell$ satisfies $m<\ell\le\sqrt{k}$. Since $N\ge rp\ge k\ell$ for sufficiently large $k$, every residue class modulo $\ell$ contains a $k$-term progression and must be marked. The column lies entirely in one such class. The other $\ell-1$ classes require more than $A+1$ marks, since $m\ge0.9r/A>A+2$ by the preceding estimate on $A^2/r$. Thus $g$ is prime, and $g\le p$.
+\end{proof}
+
+\section{Endpoint constraints}
+Suppose $g<k$ and put $\delta=k-g$. Write $n$ for the number of sites in the forced column, and $L,B$ for the distances from its first and last sites to the left and right ends of $[N]$. Then $0\le L,B\le g-1$ and
+\[
+ N=(n-1)g+L+B+1 .
+\]
+If $L\ge\delta$, there is a length-$k$ interval ending immediately before the second column site. Its leftmost point lies in $[N]$ because its rightmost point is $L+g$. It contains no interior column site. Similarly, if $B\ge\delta$ there is a length-$k$ interval starting immediately after the penultimate site. These two windows are disjoint when $n\ge4$.
+
+If $n\ge r+2$ there are already at least $r$ marked interiors. For $n=r+1$, all $r-1$ marks are interiors. Hence both $L,B\le\delta-1$ and $N\le rg+2\delta-1$. For $n=r$, there is only one mark in addition to the interiors. The disjoint windows show $\min(L,B)\le\delta-1$, whence $N\le rg+\delta-1$. For $n\le r-1$, the endpoint identity gives $N\le rg-1$. In all cases
+\begin{equation}\label{ceiling}
+ N\le (r-2)g+2k-1\le (r-2)p+2k-1=rp+2e-1 .
+\end{equation}
+Equality forces $g=p$, $n=r+1$ and $L=B=e-1$. A hitting set of fewer than $r-1$ points can always be enlarged, so the bounds apply to such sets as well.
+
+For $e\ge2$, Lemma~\ref{run} and \eqref{ceiling} exclude $r-1$ marks on $[rp+2e]$. On $[rp+2e-1]$ equality leaves precisely the claimed set of $r-1$ interior marks. To check it, note that $rp+2e-1\le p(k-2)+2e-1 <p(k-1)$, so all permitted steps $d$ are less than $p$. Every progression visits the selected column because its first $p$ terms represent all residues. If it visits the first column site, the visit has index at most $e-1$, so another visit occurs $p$ steps later. The symmetric statement holds at the last site. A missed progression must therefore visit both extreme sites. Since $k<2p$, their indices differ by $p$. Their distance $rp$ forces $d=r$. But its span $(k-1)r=pr+(e-1)r$ exceeds $rp+2e-2$, the board's span. This proves existence, uniqueness and the asserted threshold.
+
+For $e=1$, apply Lemma~\ref{run} at $N=rp+1$. A modulus $g<p$ makes \eqref{ceiling} strictly smaller than $N$. If $g=p$, equality forces the column endpoints to be $1$ and $rp+1$ and the marks to be the interiors. The progression $1,1+r,\ldots,1+pr$ misses all of them because $r\le k-2=p-1$ and $p$ is prime. On $[rp]$, mark all sites of class $1$ except the first. All admissible steps satisfy $d<p$. A progression visiting the unmarked site $1$ starts there and visits the same class again $p$ steps later. These $r-1$ marks suffice.
+
+For $e=0$, the $r$ disjoint rows of length $p$ give $w_2(k;r)\le rp$. On $[rp-1]$, its $r-1$ multiples of $p$ meet every progression since all admissible steps are less than $p$. This completes the proof of Theorem~\ref{main}.
+
+\begin{corollary}
+For sufficiently large $k$, let $p$ be its largest prime below or equal to $k$. Suppose $1\le e=k-p\le10^{-2}\sqrt{k/\log k}$ and $1\le u\le p$. The interval $N=p(k-2)+u$ has $\tau_k(N)=k-3$ if $e\ge2$ and $u\le2e-1$. In all other cases it has $\tau_k(N)=k-2$.
+\end{corollary}
+\begin{proof}
+The thresholds for $r=k-3$ and $r=k-2$ locate the first values with $k-3$ and $k-2$ marks required. For the upper endpoint $N=p(k-1)$, the $k-2$ sites $1+ip$, $1\le i\le k-2$, form a hitting set because the maximum step is less than $p$ and a visit to $1$ is followed by another visit $p$ indices later. Monotonicity gives the result.
+\end{proof}
+
+\section{An exact family for every eligible odd prime}
+The first example discussed after Theorem~\ref{main} admits a uniform finite cutoff. Its small cases can be checked with fewer than 104,000 candidates per board.
+
+\begin{theorem}
+For every odd prime $p$ such that $p+2$ is composite,
+\[
+  w_2(p+2;p-1)=p(p-1)+4.
+\]
+On the interval of length $p(p-1)+3$ the unique hitting set of size at most $p-2$ is $\{2+ip:1\le i\le p-2\}$. In particular $w_2(33;30)=934$.
+\end{theorem}
+\begin{proof}
+Write $k=p+2$, $r=p-1$ and let $N=p(p-1)+3$ or $p(p-1)+4$. The construction and endpoint count from Section~2 apply with $e=2$ as soon as a column modulo $p$ has all its interior sites marked. We verify that assertion without a large-$k$ hypothesis.
+
+First suppose $p\ge31$. There are $p-3$ full rows, so a putative hitting set of $p-2$ marks has one surplus mark and a singleton run of length $m\ge(p-3)/2$. The following local argument adapts the modulus-six test of~\cite[Section 2]{release}. Write the marks as $y_i=B+ik+u_i$ ($0\le i<m$), where $1\le u_i\le k$ are nonincreasing. The two-row windows give odd consecutive gaps. The three residues in a three-row window are distinct modulo three, hence its successive gaps agree modulo three. The deficits $u_i-u_{i+1}$ all agree modulo six, with their common residue $b$ equal to $0$, $2$ or $4$. The numbers $v_i=u_i+bi$ are nonincreasing and congruent modulo six. For every $h<m$, sliding windows give $v_{i+h}\equiv v_i\pmod h$. Choose an integer $h$ in $[m-4,m-1]$ coprime to six. Because $6h>k-1$, each difference $v_i-v_{i+h}$ vanishes because it is a multiple of $6h$ and lies in $[0,k-1]$. Monotonicity on the overlapping intervals $[i,i+h]$ now makes $v$ constant. The value $b=4$ is impossible since $4(m-1)>k-1$. For $b=0$ the run step would be the composite number $k$, whose prime divisor at most $\sqrt k<m$ contradicts the window test. Hence the step is $k-2=p$.
+
+To extend the run, use the nearest missing interior site argument of Lemma~\ref{run} with any $D\le(p-3)/2$. Here the three candidate hits of the progressions through $x$ have distance from $x$ at most $2D$ (the preceding row in the short direction), $p+1$ (its own row), and $(p-1)D$ (the unique unreserved mark). A candidate that is absent or too far to hit any tested progression can be assigned distance $1$. Consequently, a missing site would imply
+\[
+ \lcm(1,\ldots,D)\le2D^2(p^2-1).
+\]
+For $p\ge53$ choose $D=(p-3)/2$. The lower bound $2^{D-2}=2^{(p-7)/2}$ exceeds $p^4$ at $p=53$ and its ratio to $p^4$ increases thereafter. For the remaining eligible primes, the following integer comparisons give the same contradiction.
+\[
+\begin{array}{c|r|r|r}
+p&D&\lcm(1,\ldots,D)&2D^2(p^2-1)\\\hline
+31&13&360{,}360&324{,}480\\
+37&17&12{,}252{,}240&790{,}704\\
+43&20&232{,}792{,}560&1{,}478{,}400\\
+47&22&232{,}792{,}560&2{,}137{,}344
+\end{array}
+\]
+This gives the threshold and uniqueness for $p\ge31$.
+
+The remaining eligible primes are $7,13,19,23$. The accompanying Python~3 program \texttt{verify\_small.py} checks both boards by exact enumeration. There are either zero or one marks beyond the one required per full row. In the latter case enumerate either one tail mark or the choice of the row containing two marks and both positions in that row. In each remaining run enumerate all nonincreasing offsets, rejecting a prefix only if a completed window of $h$ rows fails to meet every residue modulo $h$. Thus every hitting set of the target size appears. The final test takes the union of the progressions hit by each chosen point and compares it with the full progression list. For $p=7,13,19,23$ respectively the numbers of candidates per board are $1$, $92{,}610$, $88{,}200$ and $103{,}200$. Each shorter board has only the displayed winner and each longer board has none. A smaller putative hitting set could be padded to the prescribed size. This completes the finite verification.
+\end{proof}
+
+\section{One mark per row and the full range of colours}
+Let $2\le r\le k-2$. Define $q=q(k,r)$ to be the largest integer at most $k$ having no prime divisor strictly below $r$, and put $h=k-q$. The integer 1 is allowed in this definition. For composite $r$, $h$ equals the parameter $j$ of Landman, Robertson and Culver~\cite[Section 3]{lrc}. For prime $r$, the permitted greatest common divisor with the product of primes at most $r$ is either $1$ or $r$, so $h=\min(j,\ell)$ in their notation.
+
+\begin{theorem}\label{small}
+For all sufficiently large $k$, if $2\le r\le k-2$ and $h(r-2)\le k$, then
+\[
+ w_2(k;r)=
+ \begin{cases}
+ rk,& h=0,\ r\nmid q,\\
+ rk-r+1,& h=0,\ r\mid q,\quad\text{or}\quad h=1,\ r\nmid q,\\
+ rk-r+2,& h=1,\ r\mid q,\\
+ rk-h(r-2),& h\ge2 .
+ \end{cases}
+\]
+If $h\ge2$, $h(r-2)<k$ and $r-1\ge C(\log k)^{12}$ for a sufficiently large absolute $C$, the unique optimal set on the preceding board is $\{h+iq:1\le i\le r-1\}$.
+\end{theorem}
+\begin{proof}
+For $h=0$ or $1$, the statement is exactly cases I, II and IV(i) of the theorem in \cite[Section 3]{lrc}. If $r\mid q$, the absence of prime divisors below $r$ implies that $r$ is prime. For $h\ge2$ and $r-1<C(\log k)^{12}$, cases III and IV of that theorem already give the asserted value for sufficiently large $k$, uniformly in $r$, since both $2r-3$ and $\pi(r)^3(r-2)$ are then at most $k$.
+
+It remains to consider $h\ge2$ with $r-1\ge C(\log k)^{12}$. In this regime $r>4$ and the hypothesis gives $h\le k/(r-2)<k/2$, so $0<h<q$. Put $N=rk-h(r-2)=rq+2h$. We have $(r-1)k\le N<rk$. Any hitting set of at most $r-1$ points must therefore have one mark in each of $r-1$ consecutive complete rows of length $k$, and no marks elsewhere. The window condition and Korsky's affine rigidity lemma, as used in Lemma~\ref{run}, make all $r-1$ marks an arithmetic progression of step $v\le k$. If a prime $\ell<r$ divided $v$, the $\ell$ marks of any $\ell$ adjacent rows would all have the same residue modulo $\ell$. Thus $v\le q$. The first mark is at most $k$ and the last is at least $N-k+1$, by the progressions of step one at the two ends. It follows that
+\[
+ N\le 2k-1+(r-2)v\le 2k-1+(r-2)q=rq+2h-1,
+\]
+a contradiction.
+
+On $[N-1]$, mark $h+iq$ for $1\le i\le r-1$. Every admissible step $d$ satisfies $d<r$, since $(k-1)r-(N-2)=(r-2)(h-1)>0$. Thus $d$ is coprime to $q$, and the first $q$ terms of any progression visit the marked column modulo $q$. Its only unmarked sites are $h$ and $h+rq$, each at distance $h-1$ from its nearer board end. If a progression visits the first, it visits that column again $q$ terms later, and if it visits the last, it visits the column $q$ terms earlier. As $k<2q$, a progression missing all marks would therefore contain both extreme sites precisely $q$ indices apart, forcing $d=r$. This proves the matching construction. If $h(r-2)<k$, then $N-1\ge(r-1)k$ and the same one-mark-per-row reasoning applies here. Equality in the endpoint estimate forces $v=q$ and first mark $k=h+q$, proving uniqueness.
+\end{proof}
+
+\begin{corollary}
+For every sufficiently large $k$, Theorem~\ref{small} gives $w_2(k;r)$ for every $2\le r\le k^{19/40}$. For $10\sqrt{k}\le r\le10^{-4}k^{19/20}/\log k$, Theorem~\ref{main} gives the value for every sufficiently large $k$. If the largest prime $p\le k$ satisfies $k-p\le\tfrac1{100}\sqrt{k/\log k}$, Theorems~\ref{main} and~\ref{small} together determine $w_2(k;r)$ for every $2\le r\le k-2$.
+\end{corollary}
+\begin{proof}
+By Baker, Harman and Pintz~\cite[Theorem 1]{bhp}, for all sufficiently large $k$ there is a prime $p\in[k-k^{21/40},k]$. It exceeds $k^{19/40}$, so in the first range $q\ge p$ and $h(r-2)\le k^{21/40}k^{19/40}=k$. For the second interval, Baker, Harman and Pintz give $e^2\le k^{21/20}$, so the condition $re^2\log k\le10^{-4}k^2$ follows. For the final assertion, Theorem~\ref{main} covers $r\ge10\sqrt{k}$. Below that point, $p>r$, $q\ge p$ and $h(r-2)\le(k-p)10\sqrt{k}<k$.
+\end{proof}
+
+\begin{corollary}
+For every $\varepsilon>0$, all but $O_\varepsilon(X^{0.73+\varepsilon})$ integers $k\le X$ have every mixed number $w_2(k;r)$, $2\le r\le k-2$, determined by the preceding theorems.
+\end{corollary}
+\begin{proof}
+For integers $k$ in $[Y,2Y]$, the sufficient prime-gap condition $k-p\le10^{-2}\sqrt{k/\log k}$ can fail only in a consecutive prime gap $G$ of length at least $H=10^{-2}\sqrt{Y/\log(2Y)}$. Stadlmann's mean-square gap bound~\cite[Theorem 1]{stadlmann} gives $\sum_{p_i\le2Y}(p_{i+1}-p_i)^2\ll_\eta Y^{1.23+\eta}$ for every $\eta>0$. Consequently the affected lengths in this dyadic interval number at most $H^{-1}\sum G^2\ll_\varepsilon Y^{0.73+\varepsilon}$. Summing over dyadic intervals proves the claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{stadlmann} J. Stadlmann, \href{https://arxiv.org/abs/2212.10867}{On the mean square gap between primes}, arXiv:2212.10867v2 (2026), Theorem 1.
+\bibitem{bhp} R. C. Baker, G. Harman and J. Pintz, \href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II}, Proc. London Math. Soc. 83 (2001), 532--562.
+\bibitem{lrc} B. Landman, A. Robertson and C. Culver, \href{https://arxiv.org/abs/math/0507019}{Some new exact van der Waerden numbers}, Integers 5(2) (2005), A10, Section 3.
+\bibitem{stw} K. A. Sim, T. S. Tan and K. B. Wong, \href{https://bkms.kms.or.kr/journal/download_pdf.php?doi=10.4134/BKMS.b200718}{A note on the mixed van der Waerden number}, Bull. Korean Math. Soc. 58 (2021), 1341--1354.
+\bibitem{mrst} K. Maran, S. P. Reddy, D. Sharma and A. Tripathi, \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{Some results on a class of mixed van der Waerden numbers}, Rocky Mountain J. Math. 48 (2018), 885--904.
+\bibitem{kor} S. Korsky, \href{https://arxiv.org/abs/2606.01780}{Hitting arithmetic progressions at the square-root scale}, arXiv:2606.01780v2 (2026), Lemmas 2.1 and 2.2.
+\bibitem{release} hrishikeshio and credited contributors, \href{https://github.com/hrishikeshio/mixed-van-der-waerden-proofs/releases/tag/v1.0.0}{Two mixed van der Waerden numbers}, release v1.0.0, 28 November 2026, Sections 3 and 4.
+\end{thebibliography}
+\end{document}

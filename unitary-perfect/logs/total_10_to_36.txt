@@ -1,0 +1,65 @@
+solution 6
+solution 90
+a 1 nodes 62
+solution 60
+a 2 nodes 61
+a 3 nodes 1
+a 4 nodes 39
+a 5 nodes 38
+solution 87360
+a 6 nodes 88
+a 7 nodes 59
+a 8 nodes 126
+a 9 nodes 36
+a 10 nodes 238
+a 11 nodes 315
+a 12 nodes 877
+a 13 nodes 735
+a 14 nodes 1003
+a 15 nodes 801
+a 16 nodes 1000
+a 17 nodes 884
+solution 146361946186458562560000
+a 18 nodes 1529
+a 19 nodes 804
+a 20 nodes 1071
+a 21 nodes 700
+a 22 nodes 857
+a 23 nodes 664
+a 24 nodes 1003
+a 25 nodes 702
+a 26 nodes 652
+a 27 nodes 433
+a 28 nodes 539
+a 29 nodes 449
+a 30 nodes 278
+a 31 nodes 422
+a 32 nodes 531
+a 33 nodes 290
+a 34 nodes 271
+a 35 nodes 347
+a 36 nodes 404
+a 37 nodes 183
+a 38 nodes 177
+a 39 nodes 85
+a 40 nodes 205
+a 41 nodes 85
+a 42 nodes 136
+a 43 nodes 85
+a 44 nodes 151
+a 45 nodes 36
+a 46 nodes 80
+a 47 nodes 38
+a 48 nodes 39
+a 49 nodes 38
+a 50 nodes 1
+a 51 nodes 1
+a 52 nodes 61
+a 53 nodes 38
+a 54 nodes 79
+a 55 nodes 1
+a 56 nodes 1
+a 57 nodes 1
+a 58 nodes 1
+a 59 nodes 1
+total bound 1000000000000000000000000000000000000 nodes 19832 solutions [6, 60, 90, 87360, 146361946186458562560000]

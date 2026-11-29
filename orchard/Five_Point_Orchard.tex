@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[margin=23mm,top=21mm,bottom=24mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{navy}{HTML}{173B4C}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{navy} Five-rich lines on 19 to 25 points}
+\fancyfoot[R]{\footnotesize\thepage}
+\newcommand{\sect}[1]{\section*{\color{navy}#1}}
+\hypersetup{pdftitle={Five-rich lines on 19 to 25 points}}
+\begin{document}
+{\small\sffamily\color{navy} DISCRETE GEOMETRY \hfill 29 NOVEMBER 2026}\par\vspace{4mm}
+{\LARGE\bfseries\color{navy} Five-rich lines on 19 to 25 points}\par\vspace{2mm}
+For $n$ distinct points in the real plane, let $T_5(n)$ denote the maximum number of straight lines containing \emph{at least} five points. Write $t_5(n)$ for the maximum number containing \emph{exactly} five, and $s_5(n)$ for the maximum when at most five points are collinear.
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+\toprule $n$&19&20&21&22&23&24\\
+\midrule
+$s_5(n)=t_5(n)=T_5(n)$&10&11&12&14&16&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Theorem.} For 19, 22 and 23 points the upper bounds follow independently of Du's reported enumeration, using Melchior's inequality, Cuntz's classification of simplicial arrangements, and the classical three-point orchard bound at $n=11$. For the other three entries the proof uses Zhao Hui Du's reported upper bound for arrangements with no six collinear [1]. In all six cases we rule out every counterexample containing a line with six or more points. We also improve the cited upper bound $T_5(25)\le23$ to $T_5(25)\le22$.
+
+The October 2026 source of OEIS A008997 records all six exactly-five values and credits Zhao Hui Du [1]. Du's search treats the no-six-collinear setting. Kamenetsky's investigation gives upper bounds for the at-least-five problem that exceed each entry by one. His follow-up treats long lines by pairing points outside such a line [2]. We use his arrangement weight and analyze its equality cases. The examples for 22 and 23 points below have no six collinear. At 19, 20, 21 and 24 points strict examples with the displayed counts were verified in [2].
+\begin{center}
+\begin{tabular}{cc}
+\includegraphics[height=46mm]{orchard22_figure.pdf}&
+\includegraphics[height=46mm]{orchard23_figure.pdf}\\
+{\small 22 points, 14 five-point lines}&{\small 23 points, 16 five-point lines}
+\end{tabular}
+\end{center}
+For the 22-point orchard we give rational coordinates comparable with the bound $t_5(22)\ge14$ attributed to Ed Pegg, Jr. in MathWorld [5]. The 23-point orchard uses lines from a published arrangement over $\mathbb Q(\sqrt5)$ and specifies the selected vertices. The coordinate checks use only exact arithmetic.
+\newpage
+\sect{A weight bound with its equality conditions}
+Choose $L$ distinct five-rich lines and pass to the real projective plane. Write $d(P)$ for the number of chosen lines through $P$. A vertex is a point with $d(P)\ge2$. These lines cannot form a pencil in any row of the table below: a pencil of $L$ lines with five points on each would require at least $4L+1$ points. Let $I$ be the number of incidences of the $n$ orchard points with the chosen lines.
+
+In a nonpencil real line arrangement Melchior's inequality gives
+\[
+ \sum_{P:\,d(P)\ge2}(3-d(P))\ge3.
+\]
+Indeed, the projective cell decomposition has $V-E+F=1$, $E=\sum_P d(P)$ over the vertices, and $3F\le2E$. Equality is equivalent to all faces being triangles. Using the weight in Kamenetsky [2], set $w(d)=\binom d2+d-3$ for $d\ge2$, and $w(0)=w(1)=0$. Counting pairs of lines gives
+\[
+ 4I-9n\ \le\ \sum_{P\ \mathrm{in\ orchard}}w(d(P))
+ \ \le\ \sum_{P\ \mathrm{vertex}}w(d(P))\ \le\ \binom L2-3.
+ \tag{1}
+\]
+The first inequality holds because for $d\ge2$,
+$w(d)-(4d-9)=(d-3)(d-4)/2$. Degrees zero and one satisfy the inequality strictly. The middle inequality uses $w\ge0$.
+
+Equality throughout (1) forces a simplicial arrangement, every orchard point of degree three or four, and all other vertices of degree two. Thus every triple and quadruple vertex belongs to the orchard. In particular the triple and quadruple vertices must meet \emph{every} chosen line at least five times.
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$n$&$L$&$I\ge$&$4I-9n\ge$&$\binom L2-3$& consequence\\\midrule
+19&11&56&53&52& impossible\\
+20&12&61&64&63& impossible\\
+21&13&66&75&75& equality\\
+22&15&75&102&102& equality\\
+23&17&85&133&133& equality\\
+24&19&96&168&168& equality\\\bottomrule
+\end{tabular}
+\end{center}
+Here $L$ is one greater than the claimed maximum. For $n=22,23$, choose any $L$ rich lines and use $I\ge5L$. For $n=20,21,24$, Du's bound for arrangements with no six collinear excludes that case. Otherwise a line with at least six points exists. Include it among the $L$ chosen rich lines to obtain $I\ge5L+1$. This uses only the strict version of Du's upper bounds. The first row of the table handles a long line on 19 points.
+\sect{The strict case on 19 points}
+Assume 11 lines contain five points each, giving $I=55$. Use $w(d)\ge3d-6$, with equality only at $d=2,3$. The total slack is at most $\binom{11}{2}-3-(3\cdot55-6\cdot19)=1$. An unmarked vertex of degree $\ge3$ already has weight at least three. Every marked point has degree two or three, save for at most one marked quadruple point, which consumes one unit of slack. With no quadruple point there would be 17 triple vertices, since $55-2\cdot19=17$. By duality this violates the classical maximum of 16 triple lines on 11 real points [6]. With a quadruple point, Melchior must be an equality. The simplicial profile would then be $(u_2,u_3,u_4)=(4,15,1)$, absent from the complete 11-line catalogue [3,4].
+\newpage
+\sect{The equality cases}
+Let $u_j$ count arrangement vertices incident with exactly $j$ chosen lines. In an equality case, $u_4=I-3n$, $u_3=n-u_4$ and $u_2=\binom L2-3u_3-6u_4$. Each line of a candidate arrangement must carry at least five vertices of degree three or four.
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$n$&$L$&$u_2$&$u_3$&$u_4$& simplicial catalogue types\\\midrule
+21&13&6&18&3& $\mathcal A(13,104)_1$\\
+22&15&12&13&9& $\mathcal A(15,132)_2$\\
+23&17&19&7&16& none\\
+24&19&27&0&24& none\\\bottomrule
+\end{tabular}
+\end{center}
+Cuntz's Theorem 1.1 classifies all simplicial real arrangements on at most 27 lines [3]. The 13-, 15-, 17- and 19-line types are in Gr\"unbaum's original catalogue and in Cuntz, Elia and Labb\'e [4], whose naming convention we use. The latter's Table 5 includes the intersection counts. Near-pencils are excluded by their vertex of degree $L-1$.
+
+The two surviving types also fail the line test. Intersect the published normals in pairs, and count incident lines to locate the marked triple and quadruple vertices. In catalogue order the numbers of marked vertices on the individual lines are
+\[
+\begin{array}{ll}
+\mathcal A(13,104)_1:&(4,6,6,5,5,4,6,5,5,6,5,4,5),\\
+\mathcal A(15,132)_2:&(5,6,4,5,5,5,5,5,4,6,5,4,5,6,5).
+\end{array}
+\]
+Each row has three lines carrying only four orchard points. These counts are preserved under combinatorial isomorphism. This excludes both types and completes the upper bounds.
+
+\sect{An elementary alternative for 24 points}
+The candidate has a unique six-point line, 18 five-point lines, and every orchard point is quadruple. Lift the simplicial arrangement to great circles on the sphere. Its triangulation admits a proper three-coloring of the vertices: give a face three colors and propagate across edges. The neighbors of a vertex alternate the other two colors, so propagation around it is consistent because its valence $2d$ is even. Such local circuits generate the relations on the simply connected sphere.
+ 
+Here $d$ is itself even at every vertex, since $d=2$ or $4$. The edges along a circle on opposite sides of a vertex are $d$ steps apart in cyclic order. Their other endpoints therefore have the same color, so each great circle alternates a fixed pair of colors. At a double vertex the two circles have different color pairs. At a quadruple vertex each circle meets exactly one other circle of its own pair. Consequently a circle with $q$ projective quadruple vertices belongs to a color-pair class of $q+1$ circles: on the sphere both the vertices and the pairwise intersections are doubled. The unique six-point line would then belong to a class of seven lines, each with six quadruple points. This is impossible.
+\newpage
+\sect{A rational 22-point witness}
+Grouping by their horizontal coordinate $x$ gives a compact list of their vertical coordinates $y$.
+\begin{center}
+\begin{tabular}{rl@{\hspace{14mm}}rl}
+\toprule
+$x$ & $y$ values & $x$ & $y$ values\\\midrule
+0 & 1260, 2520              & 700 & 0\\
+315 & 945                   & 720 & 0\\
+420 & 840, 1260             & 756 & $-252$, 0\\
+504 & 504, 756              & 840 & $-420$, 0\\
+540 & 540                   & 945 & $-945$\\
+560 & 420                   &1260 & $-2520$, $-1260$\\
+630 & 0, 210, 315, 630      & & \\\bottomrule
+\end{tabular}
+\end{center}
+Grouping the lines through all pairs of points by the number of listed points they contain gives 58 two-point lines, nine three-point lines, one four-point line and 14 five-point lines. Their pair counts add to $58+9\cdot3+6+14\cdot10=231=\binom{22}{2}$. The accompanying Python program verifies every incidence using integers.
+\sect{A quadratic 23-point witness}
+
+Let $t=(1+\sqrt5)/2$. Use the 16 projective lines of $\mathcal A(16,144)_5$ from [4, Table 7]. Their normal vectors in catalogue order are
+\[
+\begin{array}{r@{\quad}l r@{\quad}l}
+1&(2t+1,t+1,t)&9&(2t+2,2t+1,t)\\
+2&(4t+2,2t+2,t+1)&10&(2t,2t,t)\\
+3&(2t+2,t+2,t+1)&11&(0,0,1)\\
+4&(4t+2,3t+1,2t)&12&(0,1,0)\\
+5&(4t+2,3t+1,t+1)&13&(0,1,1)\\
+6&(2t+2,t+2,1)&14&(2t,t,t)\\
+7&(2t+1,2t,t)&15&(2t+2,t+1,t)\\
+8&(2t+2,2t+1,t+1)&16&(2t+2,t+1,1).
+\end{array}
+\]
+Use the intersection points of the following 23 pairs, identified by line numbers.
+\[
+\begin{array}{rrrrrr}
+(4,10)&(3,7)&(6,7)&(8,9)&(5,7)&(3,8)\\
+(6,9)&(5,10)&(11,12)&(1,8)&(2,7)&(6,12)\\
+(3,13)&(11,14)&(2,5)&(1,3)&(2,6)&(1,2)\\
+(1,5)&(2,4)&(3,4)&(4,9)&(1,4)
+\end{array}
+\]
+The cross products give 23 distinct projective points, exactly five on each line. Direct enumeration of all joins gives 63 double lines, ten triple lines and 16 five-point lines. The pair counts sum to $63+10\cdot3+16\cdot10=253=\binom{23}{2}$. All arithmetic takes place in $\mathbb Z[t]$ with $t^2=t+1$ and is checked by \texttt{verify\_orchard23.py}. A projective line avoiding this finite set of points can be taken as the line at infinity, giving a real affine orchard.
+
+\newpage
+\sect{An upper bound for 25 points}
+Suppose 23 five-rich lines are chosen on 25 points. The same weight satisfies $w(d)\ge5d-13$ for $d\ge0$, with equality only for $d=4,5$. For $d\ge2$ the difference is $(d-4)(d-5)/2$. Since $I\ge115$,
+\[
+ 5\cdot115-13\cdot25=250=\binom{23}{2}-3 .
+\]
+Consequently the arrangement would be simplicial and all marked points have degree four or five. The incidence total forces ten quadruple and 15 quintuple vertices. All others are double, so $u_2=253-10\cdot6-15\cdot10=43$. No nonpencil real 23-line simplicial type in [3,4] has this profile. This proves $T_5(25)\le22$ independently of Du. Furthermore, if 22 rich lines exist, each contains exactly five points: one long line would give $I\ge111$ and $5I-13\cdot25\ge230>\binom{22}{2}-3=228$. Together with the 25-point, 18-line construction cited in [2], this leaves $18\le T_5(25)\le22$.
+\sect{Reproducibility and references}
+The two stand-alone Python programs use only the standard library. For integer projective coordinates, divide the cross product by the greatest common divisor and fix its sign. For coordinates $a+bt$ use the product $(a+bt)(c+et)=(ac+be)+(ae+bc+be)t$. A pair of projective points is distinct exactly when its cross product is nonzero. A point lies on a line when its dot product with the line's normal is zero.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule Program& Exact checks\\\midrule
+\texttt{verify\_orchard22.py}&22-point witness and 15-line catalogue type\\
+\texttt{verify\_orchard23.py}&23-point witness and 13-line catalogue type\\\bottomrule
+\end{tabular}
+\end{center}
+The programs verify incidences. Completeness of the simplicial-arrangement lists follows from [3]; the three no-six-collinear upper bounds used with (1) come from [1]. The proof makes no independent claim to have verified Du's full enumeration.
+
+[1] Z. H. Du. \href{https://bbs.emath.ac.cn/thread-50370-1-1.html}{Orchard planting problem, five trees per row} (in Chinese), 2026. The tabulated values and Du's optimality statement are also recorded in the \href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A008/A008997.seq}{14 October 2026 source of OEIS A008997}.
+
+[2] D. Kamenetsky. \href{https://github.com/dimkadimon/Orchard/blob/main/research/five_point_investigation.md}{Five-point orchards: literature and feasibility investigation} and \href{https://github.com/dimkadimon/Orchard/blob/f0dc0471b8/research/five_point_followup.md}{Five-point follow-up: certificates, bounded searches, and long-line case}, November 2026. These notes credit Du for the exactly-five results, develop the weight bound, and verify strict real witnesses. The follow-up verifies Du's 24-point, 18-line example by polynomial arithmetic.
+
+[3] M. Cuntz. \href{https://arxiv.org/abs/1108.3000}{Simplicial arrangements with up to 27 lines}. \emph{Discrete \& Computational Geometry} 48 (2012), 682--701, Theorem 1.1.
+
+[4] M. Cuntz, S. Elia and J.-P. Labb\'e. \href{https://doi.org/10.1007/s00026-021-00555-2}{Congruence normality of simplicial hyperplane arrangements via oriented matroids}. \emph{Annals of Combinatorics} 26 (2022), 1--85. Tables 5--7 supply the multiplicity profiles and coordinates. See also B. Gr\"unbaum, \href{https://faculty.washington.edu/moishe/branko/BG274\%20Catalogue\%20of\%20simplicial\%20arrangements.pdf}{A catalogue of simplicial arrangements in the real projective plane}, \emph{Ars Mathematica Contemporanea} 2 (2009), 1--25.
+
+[5] E. W. Weisstein. \href{https://mathworld.wolfram.com/Orchard-PlantingProblem.html}{Orchard-Planting Problem}, \emph{MathWorld}. The entry attributes a rational $22$-point, $14$-line example to E. Pegg, Jr.
+
+[6] S. A. Burr, B. Gr\"unbaum and N. J. A. Sloane. \href{https://neilsloane.com/doc/Me34.pdf}{The orchard problem}. \emph{Geometriae Dedicata} 2 (1974), 397--424, Table I.
+\end{document}

@@ -1,0 +1,4 @@
+{'nodes': 375, 'upper-bound leaves': 148, 'contradictions': 40}
+largest terminal log upper bound: 693120892398 / 1000000000000
+certified log(2) lower bound: 693147180553 / 1000000000000
+At least 4002 distinct odd prime divisors; N > 10^18904.

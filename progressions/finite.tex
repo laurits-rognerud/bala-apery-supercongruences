@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[x11names]{xcolor}
+\usepackage[colorlinks=true,urlcolor=RoyalBlue4,linkcolor=black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Finite progression-free sets}\rhead{Computation note $\cdot$ 29 November 2026}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\ww}{w_2}
+\title{Finite progression-free sets and mixed van der Waerden numbers}
+\author{}\date{29 November 2026}
+\begin{document}
+\maketitle\vspace{-2em}
+Write $r_k(N)$ for the largest size of a subset of $\{1,\ldots,N\}$ containing no $k$-term arithmetic progression with positive common difference. We give explicit certificates for five lower bounds. Four improve the displayed figures on a public benchmark. The fifth attains a known exact value. A separate exhaustive search reproduces five mixed van der Waerden numbers.
+
+\section*{An independent witness for $r_5(116)=68$}
+The following 68 integers form a progression-free set.
+\begin{align*}
+ &1,2,3,4,6,7,8,9,11,12,13,14,18,19,20,21,30,33,34,35,\\[-2pt]
+ &38,40,41,43,44,45,46,49,51,53,54,55,56,60,65,66,68,69,70,71,\\[-2pt]
+ &76,78,79,80,81,83,84,85,88,89,90,91,93,94,95,96,101,103,104,105,\\[-2pt]
+ &106,108,109,110,113,114,115,116.
+\end{align*}
+There are $\sum_{d=1}^{28}(116-4d)=1{,}624$ possible progressions. Direct enumeration of all starts and all such $d$ finds none in this set. For the upper bound, remove 116 from any candidate subset. At most 67 points remain by $r_5(115)=67$, recorded in Fausto A. C. Cariboni's published \href{https://oeis.org/A003004/b003004.txt}{table for OEIS A003004}. Thus the original set has at most 68 points. This upper bound relies on the predecessor calculation. On 28 November 2026, \href{https://github.com/dwilfand-sys/open-math-agents/pull/81}{dwilfand-sys} had already reported this value with a Lean-checked witness and the same predecessor input.
+
+\section*{Four finite benchmark improvements}
+The reference column gives the figures on the \href{https://sparetokens.ai/frontier}{SpareTokens frontier} dated 28 November 2026, 17:09 UTC. The last column counts all progressions in the interval. The hexadecimal witnesses on page~\pageref{certs} make every lower bound independently reproducible. These comparisons apply to the named November benchmark.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $k$ & $N$ & Reference size & Witness size & Progressions checked\\\midrule
+4 & 150 & 59 & 60 & 3,675\\
+4 & 677 & 179 & 186 & 76,050\\
+5 & 677 & 307 & 310 & 56,953\\
+6 & 420 & 232 & 233 & 17,430\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{A second check on five exact thresholds}
+Write $\tau_k(N)=N-r_k(N)$ for the minimum number of deleted points meeting every $k$-term progression. The mixed number $\ww(k;r)$ is the first $N$ with $\tau_k(N)\ge r$. An exhaustive check reproduces the following exact cases. The \href{https://github.com/hrishikeshio/mixed-van-der-waerden-proofs/releases/tag/v1.0.0}{v1.0.0 release by hrishikeshio and credited contributors} previously reported both complete conjectures of Maran, Reddy, Sharma and Tripathi, with large cases formalized in Lean and small cases handled separately.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule $k$ & $r$ & $N=\ww(k;r)$ & $r_k(N-1)=r_k(N)$\\\midrule
+11&13&113&100\\ 13&15&159&144\\ 15&15&185&170\\ 17&19&275&256\\ 21&21&383&362\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Construction at $N-1$.}
+In the three prime-length rows $N=k(k-1)+3$. Delete the multiples of $k$ and the last two sites from $[1,N-1]$. Any surviving progression would have step less than $k$ and would encounter every residue modulo $k$. In the other two rows let $p=k-2$; here $N=p(p+1)+3$. Delete $1+ip$ for $1\le i\le p$, and the last site. An avoiding progression would lie in $[1,p(p+1)+1]$. For step $p$, only start 1 fits and a deletion lies on it. For a smaller step, the first $p$ terms encounter a point in class 1. The only unmarked representatives are the two endpoints, and any progression through an endpoint stays on the progression after moving $p$ steps inward. The new representative is strictly interior.
+
+\paragraph{Exhaustion at $N$.}
+The companion \texttt{check\_mixed.cpp} considers deletions in increasing order. For each step $d$ and each class modulo $d$, let $h$ be the last deletion in that class, initially its greatest integer at most zero. The next deletion in the class must occur by $h+kd$ if that deadline lies in the board. The class after $h$ contains $\lfloor(N-h)/(kd)\rfloor$ disjoint complete blocks of $k$ terms. Summing over the classes bounds from below the number of future deletions. The program tries every next site up to the earliest deadline. It prunes on an excessive bound, or a tight bound unchanged by the next deletion. Step 1 also forces each gap, including the end gaps to $0,N+1$, to be at most $k$, yielding a lower endpoint for the candidate loop. Each rejection follows a necessary condition. In every displayed case the search exhausts the budget $r-1$. Monotonicity and the one-point extension bound give the final column.
+
+\paragraph{A discrepancy in a related 2018 statement.}
+Both upper bounds in Conjecture 4.3 on page 900 of the \href{https://doi.org/10.1216/RMJ-2018-48-3-885}{2018 paper} fail for every odd prime $p$. Its own Corollary 2.6 and Theorem 2.9 give $\ww(p;p)=p^2-p+1$, $\ww(p;p+1)=p^2-p+2$ and $\ww(p+1;p+1)=p^2+3$. The first proposed increment at $(k,r)=(p,p+1)$ is $p+1$; the second at $(p,p)$ is $p+2$. Both exceed $k=p$. The first lower bound fails too in the authors' table: $\ww(6;13)-\ww(5;13)=47-45=2<4$.
+
+\newpage
+\section*{Reproducing the calculations}\label{certs}
+For a set $A\subseteq[1,N]$, encode it by the integer $B=\sum_{x\in A}2^{x-1}$. Each block below is one hexadecimal integer written most significant digit first. Concatenate its lines without spaces.
+\paragraph{$k=5,\;N=116$, size 68.}
+\begin{verbatim}
+f3bd0f79de87b08f53da7201e3def
+\end{verbatim}
+\paragraph{$k=4,\;N=150$, size 60.}
+\begin{verbatim}
+3b70476397202080ed1d0d60800605c60adc5b
+\end{verbatim}
+\paragraph{$k=4,\;N=677$, size 186.}
+\begin{verbatim}
+12e215329b8103005425c42a6537020600a84b8854ca6e040400500000000000001002012e21
+5329b8103005425c42a6537020200280000000000000801009710a994dc081802a12e215329b
+8103005425c42a6537
+\end{verbatim}
+\paragraph{$k=5,\;N=677$, size 310.}
+\begin{verbatim}
+1ded32def6996f7b48b5bc261b00c520ef689237908338c8611de83248c6856b730cb72da64a
+8652000741129214426bca41bc8d129ab39042420497b1225b829329af499ef4040311d86435
+ed32def6996f7b4cb7
+\end{verbatim}
+\paragraph{$k=6,\;N=420$, size 233.}
+\begin{verbatim}
+fbdef591ef7ac8f7b5645bdeb23d67580845008f7bd647bdab22def591eb3ac04228047bdeb2
+3dec5116f7ac8f7bdeb20075ef377
+\end{verbatim}
+
+Given an integer \texttt{b} decoded using \texttt{int(hexadecimal, 16)}, the following Python code checks the cardinality and absence of all progressions. A surviving bit in the intersection would be the starting site of a progression.
+\begin{verbatim}
+def verify(b, k, n, size):
+    assert 0 <= b < (1 << n) and b.bit_count() == size
+    for d in range(1, (n - 1) // (k - 1) + 1):
+        starts = b
+        for j in range(1, k):
+            starts &= b >> (j * d)
+        assert starts == 0
+\end{verbatim}
+The companion \texttt{verify\_witnesses.py} reads the plain integer lists in \texttt{witnesses.json}, checks each by this method, and repeats the checks by enumerating each progression directly. To reproduce the exact thresholds, run the following commands with a C++17 compiler and Python 3. For the other four rows, substitute their $k,N,r-1$ in the second command. The last command independently brute-forces every subset for all $2\le k\le N\le15$ and checks the search on both sides of each threshold.
+\begin{verbatim}
+c++ -O3 -std=c++17 check_mixed.cpp -o check_mixed
+./check_mixed 15 185 14
+python3 verify_small.py ./check_mixed
+python3 verify_witnesses.py
+\end{verbatim}
+\end{document}

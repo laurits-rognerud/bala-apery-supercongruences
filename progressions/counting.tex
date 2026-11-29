@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lcm}{\operatorname{lcm}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting the smallest sets that hit every progression}\par\vspace{5pt}
+29 November 2026
+\end{center}
+Fix a sufficiently large prime $p$ and take $k=p+e$, where $p$ is the largest prime at most $k$. Our board is $[1,N]$ with $N=p(k-1)+t$ and $t\ge1$. A hitting set meets every $k$-term arithmetic progression of positive step on this board. We count distinct subsets of the board, treating a set and its reflection as different whenever they differ.
+
+Let $s=e+t+2\le\tfrac1{100}\sqrt{p/\log p}$. The companion note \emph{Exact hitting numbers near the square-root scale}, Theorem~1, supplies the structural input. It partitions the board into columns by residue modulo $p$. The columns whose first sites are $1,\ldots,t$ have $k$ sites and are called long. The others have $k-1$. In every smallest hitting set, some column $c$ is completely marked when $e=0$, and has all its sites except its two ends marked when $e\ge1$. Every other long column contains one mark and every other short column is empty. The column $c$ is unique since it contains at least $k-3$ marks, while every other column contains at most one. For $e\ge1$ there are further restrictions on the locations of the single marks.
+
+\begin{theorem}
+Write $A(p,e,t)$ for the number of smallest hitting sets.
+\begin{enumerate}
+\item For $e=0$, we have $A(p,0,t)=t p^{t-1}+(p-t)p^t$.
+\item For $e\ge1$, the column $c$ is always long. When $1\le t\le e$, we have $A(p,e,t)=t(p+e)^{t-1}$. For $e=1$ and $t=2$, exactly four sets attain the minimum.
+\item For any fixed $e\ge1,t\ge1$, on the eligible primes the function $A(p,e,t)$ eventually agrees with a polynomial in $p$ of degree at most $t-1$ on each residue class modulo $\lcm(1,\ldots,t)$. The proof gives a finite formula for each polynomial.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Prime length.}
+The largest step of a progression on the board is $p$ because $1\le t< k$. Every progression of step less than $p$ and length at least $p$ meets every column. The progressions of step $p$ are precisely the long columns. For $e=0$ any choice of the full column $c$ and arbitrary marks in the other long columns therefore suffices. There are $t$ long choices for $c$, and $p-t$ short ones. Every other long column gives $p$ choices for its mark. This proves the first formula.
+
+\paragraph{The two extreme sites.}
+Suppose $e\ge1$ and $c$ is a short column with first site $a>t$. Its unmarked ends are $a$ and $a+p(k-2)$. Their distances to the left and right board ends, respectively, sum to $p+t-1$. One of these two sites, say $x$, is therefore at distance at least $p/2$ from both ends of the board. Set $D=\lfloor p/(3(e+1))\rfloor$. For every $1\le d\le D$, the residue of $x$ modulo $d$ occurs at least $k$ times on the board since $N\ge kd$. It has at least $e$ sites on either side of $x$, since $ed\le p/3$. We can choose a $k$-term progression of step $d$ with $x$ at some zero-based position $j\in[e,p-1]$. Indeed, writing $b_-,b_+$ for the numbers of available predecessors and successors, the interval
+\[
+ [\max(e,k-1-b_+),\,\min(p-1,b_-)]
+\]
+is nonempty because $b_-,b_+\ge e$ and $b_-+b_+\ge k-1$. The only site of this progression in column $c$ is $x$. Hence for every $d$ some mark $z$ outside $c$ satisfies $d\mid z-x$. There are $t$ such marks. Consequently
+\[
+ 2^{D-2}\le\lcm(1,\ldots,D)\le \prod_{z\notin c\text{ marked}} |z-x|\le N^t .
+\]
+For large $p$, $D-2\ge p/(4(e+1))$, $N\le2p^2$ and $(e+1)t\log p\le p/10000$. These inequalities contradict the display. Thus $c$ is long.
+
+Write $a\in[1,t]$ for the first site of $c$ and $y=a+p(k-1)$ for its last. A progression with step $d<p$ hits $c$. If it contains only the unmarked end $a$ from $c$, that site has position $j\ge e$. Otherwise a second site of $c$ occurs $p$ positions later. The two unmarked ends cannot be those two sites, since that would give $d=k-1\ge p$. The same reasoning applies to $y$ by reflection. Thus if $t\le e$ both endpoints are protected automatically: the distance of either from its nearer board edge is at most $t-1<e$. Every choice of one mark in each other long column works, proving the second formula. For $e=1,t=2$, take $a=1$. The only remaining danger is the final interval of $k=p+1$ consecutive sites ending at $N$. Its two sites of column 2 are $N-p$ and $N$. Mark either one. Reflection gives the other two solutions, with $a=2$.
+
+\paragraph{A finite counting formula.}
+For fixed $a$, a progression at the left end requiring an extra mark has step $d$ and start $a-jd$, where
+\[
+ 1\le d\le\left\lfloor\frac{a-1}{e}\right\rfloor,
+ \qquad e\le j\le\left\lfloor\frac{a-1}{d}\right\rfloor .
+\]
+All these progressions lie on the board for large $p$. Each contains only the site $a$ in column $c$, since $j<t<p$ and $j\ge e$. At the right edge use the reflected list with first site $t+1-a$. A step-$p$ progression is covered by the construction. The two lists therefore give necessary and sufficient tests on the $t-1$ additional marks.
+
+Write an extra mark as $b+hp$, $1\le b\le t$, $b\ne a$, $0\le h\le k-1$. Test each of its first $t+1$ and last $t+1$ possible levels separately. Every other level misses all the tests and can be represented by one symbol of multiplicity $k-2t-2$. To check this, a left test ends at most $(t-1)p+2t$, which is less than $(t+1)p$ for large $p$, and reflection handles the right. For each assignment of these symbols to the other columns, retain it if its marks meet every test. Its contribution is $(k-2t-2)^v$, where $v$ is the number of middle symbols. Sum over the retained assignments and over $a=1,\ldots,t$.
+
+A near-end level has a fixed offset in the form $b+hp$ after reflection if necessary. Its membership in a test of step $d$ requires one congruence modulo $d\le t$ and two inequalities between affine functions of $p$. For all sufficiently large $p$, the truth of these inequalities is fixed, and the congruence depends only on $p$ modulo $\lcm(1,\ldots,t)$. Thus the sum of the displayed powers gives a polynomial on each residue class, proving the third statement. The companion program \texttt{count\_transversals.py} implements this count. Its default check compares the compressed test with a direct scan of all progressions for small inputs; these checks concern the enumerated shapes, while exhaustiveness for large primes comes from the structural theorem.
+\end{document}

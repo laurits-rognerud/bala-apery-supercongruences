@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ord}{v_3}
+\newcommand{\dd}{\mathrm d}
+\title{The ternary tower of four adjacent Ap\'ery numbers}
+\author{Research note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the two Ap\'ery sequences and their adjacent terms, the four differences at consecutive powers of three, divided by $3^{3r-1}$, are always $79,8,79,47$ modulo $81$ from the second level onward. This supplies the prime $3$ in the higher-level conjectures of OEIS A357958 and A357960. It also extends the nonlinear towers A357506 and A357507 to that prime.
+\end{abstract}
+Let $A_s(n)=\sum_{k=0}^n\binom nk^2\binom{n+k}k^s$ for $s=1,2$, write $A=A_2$, $B=A_1$, and set $V(n)=(A(n),A(n-1),B(n),B(n-1))$.
+\begin{theorem}
+For every $r\ge2$, $N=3^r$ and $Q=N/3$, we have
+\[
+ V(N)-V(Q)\equiv 3^{3r-1}(79,8,79,47)\pmod{3^{3r+3}} .
+\]
+\end{theorem}
+
+\paragraph{The exact identity.}
+The proof uses the matrix identity in the companion note \emph{Three further powers of a prime in adjacent Ap\'ery numbers}. We recall the identity and its derivation. For a given coordinate use the indicated choices
+\[
+\begin{array}{c|c|c}
+ & s & Z(x)\\\hline
+ A(n)&2&(1+x)^2\\
+ A(n-1)&2&(1-x)^2\\
+ B(n)&1&1+x\\
+ B(n-1)&1&-3+2x
+\end{array}
+\]
+and put $f(x)=(1-x)^2(1+x)^s$, $g(x)=x^2 Z(x)$. The coordinate equals an additive constant plus the upper-right entry $W(n)$ of the ordered product of the matrices
+\[
+ D(n/i)=\begin{pmatrix}f(n/i)&g(n/i)\\0&1\end{pmatrix},\quad 1\le i\le n .
+\]
+Indeed, the ordinary and shifted summands at $i>0$ have respective weights $x^2(1+x)^s$ and $x^s(1-x)^2$ times $\prod_{k<i}f(n/k)$, with $x=n/i$. For shifted $s=1$ one adds $f(x)-1$ to the weight, changing $W(n)$ by the constant $-1$ through telescoping.
+
+Put $J=3j$ for $1\le j\le Q$, $x=N/J=Q/j$ and $P_j=\prod_{k<j}f(Q/k)$. Let $a(J),b(J)$ be the upper-left and upper-right entries of the ordered product of $D(N/i)$ over $1\le i<J$ coprime to $3$. Conjugating each multiple-of-three factor by the preceding unit product and canceling adjacent prefixes gives
+\[
+ W(N)-W(Q)=\sum_{j=1}^Q P_j\big[(a(J)-1)g(x)-(f(x)-1)b(J)\big]. \tag{1}
+\]
+The final unit factor is immaterial, since the last remaining diagonal factor $f(1)$ vanishes. All $P_j$ are integral at $3$.
+
+\paragraph{Normalized unit sums.}
+For $t=\ord(J)\ge1$, define
+\[
+ U_m(J)=\sum_{1\le k<J,\ 3\nmid k} k^{-m},\qquad
+ C(J)=3U_2(J)/J,\qquad E(J)=3U_1(J)/J^2 .
+\]
+In any $3^h$ consecutive integers a complete residue system gives a sum of inverse $m$th powers over the units divisible by $3^{h-1}$, or by $3^h$ when $m$ is odd. For the former assertion, induction partitions a block into three blocks with equal contributions modulo $3^{h-1}$; for the latter, pair residues with their negatives modulo $3^h$. The two inequalities extend to any interval of length divisible by $3^h$. Pairing $k$ with $J-k$ and expanding gives $\ord(U_1(J)),\ord(U_3(J))\ge2t-1$: the linear term in either expansion is $J$ times an integral multiple of $U_2$ or $U_4$, and higher powers of $J$ have the required valuation. In particular $C$ and $E$ are integral.
+
+For $t\ge2$ we claim
+\[
+ C(J)\equiv C(9)=:c,\qquad E(J)\equiv -c/2\pmod{81}. \tag{2}
+\]
+For $L=3^t$, translate a complete unit block of length $L$ by any multiple $bL$. In the sum of inverse squares, the linear correction $-2bL U_3(L)$ has valuation at least $3t-1$, the quadratic correction $3b^2 L^2U_4(L)$ has valuation at least $3t$, and all remaining terms have valuation at least $3t$. Thus $U_2(mL)-mU_2(L)$ has valuation at least $3t-1$ for any positive $m$. For $3\nmid m$ this gives $C(mL)\equiv C(L)\pmod{81}$. When $m=3$, the linear terms gain another power because $0+1+2=3$. Thus $\ord(U_2(3L)-3U_2(L))\ge3t$, implying $C(3L)\equiv C(L)\pmod{81}$ for $t\ge2$. Finally, reversal gives $2U_1=-J U_2-J^2U_3-J^3U_4-\cdots$. Multiplication by $3/J^2$ shows $2E+C\equiv0\pmod{3^{2t}}$ as claimed.
+
+When $3\nmid j$, both $C(3j)$ and $E(3j)$ are periodic functions of $j$ modulo $81$ when reduced modulo $81$. Increasing $j$ by $81$ adds one unit block of length $243$ to the sums. Its inverse-square sum vanishes modulo $81$ and its inverse sum vanishes modulo $243$. The denominators in $C(3j)=U_2(3j)/j$ and $E(3j)=U_1(3j)/(3j^2)$ then give the assertion.
+
+\paragraph{Expansion at high levels.}
+Suppose $r\ge12$. Let $\beta=s-2$, $\eta=-(s+2)/2$, $z=Z(0)$ and $D_1(x)=(f(x)-1)/x$. Dividing (1) by $3^{3r-1}$ yields modulo $81$
+\[
+ \sum_{j=1}^Q P_j \big[\beta E(J) Z(x)+C(J)(\eta x Z(x)-zD_1(x))\big]. \tag{3}
+\]
+To see this, use $\log a=\beta N U_1+\eta N^2U_2+\cdots$. Its cubic term has valuation at least $3r-1+t-1$ before multiplication by $g(x)$, which adds $2(r-t)$. The resulting valuation is at least $4r-2\ge3r+3$. All degrees $k\ge4$ have valuation at least $kr-\ord(k)\ge3r+3$. Since $\ord(\log a)\ge r+2t-1$, the exponential remainder times $g(x)$ has valuation at least $4r+2t-2\ge3r+3$.
+
+In $b(J)$ the quadratic term is $zN^2U_2$. The cubic terms are linear combinations of $N^3U_3$ and $N^3 H(J)$, with $H(J)=\sum_{u<v<J,\,3\nmid uv}1/(uv^2)$. One has $\ord(H(J))\ge t-1$. Indeed, in a block of length $3^h$ the three inner-block pair sums agree modulo $3^{h-1}$ by translation. A contribution from two distinct subblocks has valuation at least $(h-1)+(h-2)\ge h-1$ for $h\ge2$, by the inverse and inverse-square bounds above. This gives the block bound by induction. Subdividing $J$ into blocks of length $3^t$ gives the assertion. After multiplication by $f(x)-1$, of valuation at least $r-t$, all cubic terms have valuation at least $4r-1$. Higher degrees already vanish modulo $3^{4r}$. Keeping the surviving terms gives (3).
+
+\paragraph{A sum with 27 terms.}
+Write $B_0=Q/27=3^{r-4}$. The factors $f(Q/k)$ equal $1$ modulo $81$ except possibly when $B_0\mid k$. Thus $P_j$ is constant modulo $81$ on each interval $(b-1)B_0<j\le bB_0$, $1\le b\le27$, where its value is $P_b^*=\prod_{k<b}f(27/k)$. Within each interval $x\equiv0\pmod{81}$ except at $j=bB_0$, where $x=27/b$.
+
+For unit $j$, the vector of moment values in (3) repeats modulo $81$ with period $81$. Since $B_0/81$ is divisible by $81$, all these contributions vanish. For $3\mid j$ use (2), obtaining $cK(x)$ in the brackets, where
+\[
+ K(x)=(-\beta/2+\eta x)Z(x)-zD_1(x).
+\]
+Each interval contains $B_0/3$ multiples of $3$, a multiple of $81$. All except the endpoint contribute the constant $K(0)$, with the same prefix. Hence (3) is
+\[
+ c\sum_{b=1}^{27}P_b^*\big(K(27/b)-K(0)\big)\pmod{81}. \tag{4}
+\]
+In coordinate order, the four sums before multiplication by $c$ are $65,64,65,52$ modulo $81$. Also $c\equiv71\pmod{81}$. This proves the theorem for all $r\ge12$. For $2\le r\le11$ direct evaluation of the defining binomial sums gives the same vector, the largest index being $177147$. The accompanying Python program computes both (4) and the ten finite levels using modular arithmetic; its finite-level method tracks the unit part and order of each binomial coefficient in the defining sums.
+
+\paragraph{Consequences.}
+For the main sequence A357958, $5\cdot79+14\cdot47=1053=13\cdot81$, giving the claimed modulus. For A357960 write $u(n)=A(n-1)^5B(n)^6$. Directly $B(3)=147$ has valuation $1$, and the theorem gives the same valuation for $B(3^r)$ for every $r\ge1$. The difference of two sixth powers of multiples of $3$ contains their difference times a factor divisible by $3^5$. The change in the adjacent $A$ factor already carries $3^{3r-1}$ and is multiplied by $B^6$. Hence $u(3^r)-u(3^{r-1})$ is divisible by $3^{3r+3}$. Its prime-level congruence follows by direct evaluation at $n=1,3$.
+
+For the nonlinear sequences A357506 and A357507 put $G=b^3b'$ and $G=a^5(a')^7$ respectively, where $(a,a',b,b')=V(n)$. For $r\ge2$ the theorem yields $V(Q)\equiv V(3)\equiv(68,73,66,19)\pmod{81}$. At this vector both gradients annihilate $(79,8,79,47)$ modulo $81$. Since $2(3r-1)\ge3r+3$ for $r\ge2$, the quadratic Taylor remainder vanishes at the target precision. Both nonlinear higher congruences therefore extend to $p=3$. Their prime-level congruences at $3$ follow directly from the defining binomial sums.
+
+A357958 also proposes the companion $G=a^{25}(b')^{14}$. At $V(3)$ its gradient has scalar product
+\[
+68^{24}19^{13}\big(25\cdot19\cdot79+14\cdot68\cdot47\big)\equiv54\pmod{81}
+\]
+with the normalized defect vector. As $\ord(54)=3$, its successive differences have valuation exactly $3r+2$ for every $r\ge2$. Sunsu Jeong recorded the cases $r=2,3,4$ and suggested this corrected modulus in the A357958 entry on August 10, 2026.
+
+\smallskip\noindent Peter Bala's individual records:
+\href{https://oeis.org/A357958}{A357958},
+\href{https://oeis.org/A357960}{A357960},
+\href{https://oeis.org/A357506}{A357506},
+\href{https://oeis.org/A357507}{A357507}.
+The uniform table in Bala's \href{https://oeis.org/A357956/a357956.pdf}{October 2022 note} uses $p\ge5$.
+\end{document}

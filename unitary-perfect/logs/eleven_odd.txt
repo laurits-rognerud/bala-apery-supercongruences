@@ -1,0 +1,2 @@
+solution 146361946186458562560000 (3, 7, 11, 13, 19, 37, 79, 109, 157, 313, 625, 262144)
+11 odd bases; 4671779 nodes; 1843 final-pair searches; 1 solutions.

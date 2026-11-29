@@ -1,0 +1,1 @@
+10 odd bases; 112576 nodes; 658 final-pair searches; 0 solutions.

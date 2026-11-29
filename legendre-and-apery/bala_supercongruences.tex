@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Supercongruences for Legendre rows and diagonals}
+\author{Research note}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $p$, level $r\ge1$, and nonzero integer row $R$ in Bala's Legendre polynomial array, we prove ordinary and shifted supercongruences with modulus $p^{3r+v_p(R)-v_p(12)}$. For $p\ge5$ the previously posted row theorem gives modulus $p^{3r}$. The improvement comes from rotating the row factors and counting the period of each tuple. The binary modulus is exact for every nonzero row at every level at least two, and the main diagonal of A364116 has an explicit first correction at every power of three.
+\end{abstract}
+
+For a nonnegative integer $n$ and an integer $R$, let $P_n$ be the degree-$n$ Legendre polynomial with $P_n(1)=1$, and let
+\[
+ T_R(n)=[x^n]\frac{1}{1-x}P_n\!\left(\frac{1+x}{1-x}\right)^R .
+\]
+Here $[x^n]$ extracts the coefficient of $x^n$ from a power series. Put $D(n)=T_n(n)$ and $E(n)=T_{n+1}(n)$. These are A364116 and A364117, respectively. Throughout, $v_p(R)$ is the exponent of a prime $p$ in the absolute value of a nonzero integer $R$. The notation $u\equiv v\pmod M$ means that $M$ divides $u-v$.
+
+\section*{Scaling the index at every prime}
+Let $v_p(a)$ denote the exponent of $p$ in a nonzero rational $a$, with $v_p(0)=+\infty$. A congruence modulo a power of $p$ means that the valuation of the difference is at least the stated exponent. Write $e_p=v_p(12)$, so that $e_2=2$, $e_3=1$, and $e_p=0$ for $p\ge5$.
+
+\begin{theorem}\label{scale}
+For every nonzero integer $R$, prime $p$, and positive integers $m,r$, put $N=mp^r$, $u=v_p(R)$. For $d=0,1$,
+\[
+ T_R(N-d)\equiv T_R(N/p-d)\pmod{p^{3r+u-e_p}}.
+\]
+The same congruence holds for the sign-adjusted reciprocal array $(-1)^nT_{-R}(n)$ whenever $p$ is odd or $N/p$ is even. At $p=2$ and $N/p$ odd the sign flips and ordinary divisibility by $2$ always holds.
+\end{theorem}
+
+Bala conjectured exponent $3r$ for nonnegative rows and $p\ge5$. Dabish [3] posted a written proof of that result on 27 November 2026. Our argument uses the same two binomial sums. We account for the row factor $p^u$, the small-prime losses and the binary sign. A nested-block argument supplies the cancellation required for the remaining tuples. Negative rows give both of the conjectured fixed-row congruences in A364298.
+
+\subsection*{Two expressions for the summands}
+Suppose $R\ge1$. Write $S=i_1+\cdots+i_R$ for a tuple of nonnegative integers, and $L=N-S$. The summands giving $T_R(N-d)$ have the form
+\[
+ D(N,L)\prod_{j=1}^R C(N,i_j)^2,
+\]
+where, for the two choices of $d$, the functions and support are
+\[
+\begin{array}{c|c|c|c}
+d&C(N,i)&D(N,L)&\text{range}\\ \hline
+0&\binom{N}{i}&\binom{RN+L}{RN}&L\ge0\\[2pt]
+1&\binom{N+i-1}{i}&(-1)^{L-1}\binom{RN-1}{L-1}&L\ge1 .
+\end{array}
+\]
+Put $H_n(x)=\sum_i\binom ni^2x^i$. The first expression follows from the Legendre identity
+\[
+ P_n\!\left(\frac{1+x}{1-x}\right)=(1-x)^{-n}H_n(x).
+\]
+For the second, Euler's hypergeometric transformation gives
+\[
+ \sum_{i\ge0}\binom{N+i-1}{i}^2x^i=(1-x)^{1-2N}H_{N-1}(x).
+\]
+After taking the $R$th power the remaining factor is $(1-x)^{RN-1}$.
+
+\subsection*{Tuples whose indices are all divisible by $p$}
+Divide $N$ and all indices by $p$. This bijects these tuples with the complete smaller sum, including its strict inequality in the shifted case. Set $t=\min(r,v_p(i_1),\ldots,v_p(i_R))$, so $1\le t\le r$ and $p^t\mid L$. Jacobsthal's binomial congruence, in the all-prime form of Straub's Lemma 5.1 [1], gives
+\[
+ \frac{\binom AB}{\binom{A/p}{B/p}}\equiv \epsilon
+ \pmod {p^{v_p(AB(A-B))-e_p}}
+\]
+when $p$ divides $A,B$ and $0<B<A$. At the endpoints the ratio is one. The sign $\epsilon$ is $+1$ except at $p=2$ when $A/2$ is even and $B/2$ odd.
+
+Apply this result to each factor. The shifted factors have the scale-invariant rational prefactors
+\[
+ \binom{N+i-1}{i}=\frac{N}{N+i}\binom{N+i}{i},\qquad
+ \binom{RN-1}{L-1}=\frac{L}{RN}\binom{RN}{L}.
+\]
+In each of the resulting binomials, one of the top, lower, or complementary entries is divisible by $p^r$, and all three are divisible by $p^t$. Thus every ratio is congruent to its sign modulo $p^{r+2t-e_p}$. The squared factors remove all signs. For the end-weight binomial, $RN$ occurs as an entry, so its ratio congruence has the stronger exponent $r+u+2t-e_p$. For the remaining sign, at odd primes the shifted sign agrees before and after scaling. At $p=2$ with $4\mid RN$, the unshifted binomial has $RN/2$ even and so has positive sign. In the shifted case the top $RN$ is divisible by $4$, so the Jacobsthal sign is $(-1)^{L/2}$. This cancels the sign change from $(-1)^{L-1}$ in the table. If $p=2$ and $4\nmid RN$, necessarily $r=1$ and $u=0$. The required modulus is then $2$, for which both signs coincide.
+
+Group the tuple contributions into orbits under cyclic rotation by $R/p^u$ places. This rotation has order $p^u$. If a tuple has orbit length $p^j$, its list of coordinates consists of $p^{u-j}$ copies of one block of length $(R/p^u)p^j$. Rotation and scaling commute. The ratio of squared $C$ products for one block is $1$ modulo $p^{r+2t-e_p}$. Repeating the block raises the ratio to its $p^{u-j}$th power, improving the exponent by at least $u-j$. This follows by the binomial theorem, since raising any $1+p^a z$ with $a\ge1$ and $v_p(z)\ge0$ to the $p$th power gains at least one power of $p$. The end-weight estimate already supplies the full bonus $u$.
+
+For either $C$ and $i>0$, $C(N,i)$ equals $N/i$ times an integer. If $t<r$, a coordinate attaining $t$ contributes at least $2(r-t)$ to the smaller product's valuation. If $t=r$, this lower bound is zero. Multiplying the ratio estimate by the smaller product gives divisibility by $p^{3r-e_p+u-j}$ for each paired difference. Summing over the orbit supplies $p^j$, as the terms are unchanged by permutation.
+
+\subsection*{Tuples with indices prime to $p$}
+Call a coordinate a unit when it is relatively prime to $p$. Suppose there are at least two unit coordinates. On an orbit of length $p^j$ set $h=u-j$. There are at least $\max(2,p^h)$ unit coordinates since the tuple is repeated $p^h$ times. Each contributes valuation at least $2r$ in its squared binomial. The elementary inequality $2r\max(2,p^h)\ge3r+h$ follows directly for $h=0,1$ and from $2^h\ge h+1$ for $h\ge2$. Thus the orbit contribution has valuation at least $3r+u$.
+
+For exactly one unit coordinate, call it $i$ and fix the remaining coordinates. Put $M$ equal to $N$ minus the sum of the fixed coordinates, and take $t$ to be the minimum of $r$ and their valuations (so $t=r$ if there are none). Then $p^t\mid M$. The fixed squared factors supply valuation at least $2(r-t)$, and the changing squared factor supplies $N^2/i^2$. The remaining integer weight $W(i)$ is
+\[
+\begin{cases}
+\binom{N-1}{i-1}^{\!2}\binom{RN+M-i}{RN},&d=0,\\[3pt]
+\binom{N+i-1}{i-1}^{\!2}(-1)^{M-1-i}\binom{RN-1}{M-1-i},&d=1 .
+\end{cases}
+\]
+In both cases the indices relatively prime to $p$ are all $0<i<M$ with $p\nmid i$; the endpoints are multiples of $p$. An empty range contributes zero.
+
+Define $b=0$ for $p\ge5$, $b=1$ for $p=2,3$. For an aligned block of length $p^h$, with endpoints multiples of $p^h$, write $H$ for the sum of $1/i^2$ over its unit indices. For $h\ge1$, $v_p(H)\ge h-b$. For $p\ge5$, multiplication by $2$ permutes the invertible residue classes and $4-1$ is invertible. For $p=2,3$, induction suffices: modulo $p^{h-1}$ each unit residue at the lower level has $p$ lifts, and at $h=1$ integrality suffices.
+
+For every $1\le h\le t$, the weights at all unit indices in a single aligned block of length $p^h$ agree modulo $p^{r-h+1}$. To see this, all consecutive ratios from the first unit in the block to the last are
+\[
+ \left(1-\frac Ni\right)^2\left(1-\frac{RN}{RN+M-i}\right)
+ \quad\text{or}\quad
+ \left(1+\frac Ni\right)^2\left(1-\frac{RN}{RN-M+i+1}\right),
+\]
+respectively. Each denominator has valuation less than $h$: throughout the traversal neither $i$ nor $i+1$ is an endpoint, and $p^h$ divides $M$ and $RN$. Both weight ratios are therefore $1$ modulo the required power.
+
+On each such block choose a representative unit of weight $w$. We claim
+\[
+ \sum_{i\ \mathrm{unit}} W(i)/i^2\equiv wH\pmod{p^{r-b}}.
+\]
+At $h=1$ the weights agree modulo $p^r$. For $h>1$ break the block into its $p$ children. By induction, each child uses a constant representative weight up to the required precision. Replacing this by $w$ incurs an error of valuation at least $(r-h+1)+(h-1-b)=r-b$. This proves the claim. On a block of length $p^t$ the weighted sum is therefore divisible by $p^{t-b}$. The full range is a union of such blocks, so its weighted sum has the same bound. Restoring the fixed factors and $N^2$ gives total valuation at least $2(r-t)+2r+t-b\ge3r-b\ge3r-e_p$. This estimate concerned one specified position for the unique unit coordinate. The entire contribution is $R$ times the sum for that position, by permutation symmetry. This adds $u$ and proves Theorem~\ref{scale} for all positive rows.
+
+\subsection*{Extension to reciprocal rows}
+Row zero is constant. For each fixed $n$, $T_R(n)$ is a polynomial in $R$ with rational coefficients: expand $(1+F)^R$ in $\binom Rj$, where $F$ is an integer power series with zero constant term, and retain $j\le n$. Fix a negative integer $R$. For any precision $K$, choose a positive $R'$ congruent to $R$ modulo a large enough power of $p$ that $v_p(R')=v_p(R)$ and the two polynomial values at $R,R'$ agree modulo $p^K$, for both indices of interest. Such an exponent exists by clearing the finitely many coefficient denominators. The positive-row result gives the same divisibility for $R$. Finally, $(-1)^n$ is preserved under both comparisons if $p$ is odd or $N/p$ is even. Otherwise the signs coincide modulo $2$, which gives the stated bound.
+\hfill$\square$
+
+At the small primes the loss in the theorem cannot be reduced uniformly. In row one the shifted difference at $N=2$ is $T_1(1)-T_1(0)=2$. At $N=4$ the two differences are $1251-19=1232$ and $147-3=144$, both divisible by $16$ but not $32$. At $N=3$ the two differences are $147-3=144$ and $19-1=18$, both divisible by $9$ but not $27$.
+
+\section*{Exact binary valuation at every level}
+
+\begin{theorem}\label{binary}
+For every integer $R\ne0$, level $r\ge2$ and $d\in\{0,1\}$,
+\[
+ v_2\bigl(T_R(2^r-d)-T_R(2^{r-1}-d)\bigr)
+ =3r+v_2(R)-2.
+\]
+\end{theorem}
+
+We first compute a scaling product. If $L$ is a positive even integer with $t=v_2(L)$, and $v_2(a)=\lambda>t$, then
+\[
+ v_2\left(\prod_{\substack{0<k<L\\k\ {\rm odd}}}(1+a/k)-1\right)=\lambda+2t-2.
+ \tag{1}
+\]
+Write $H_j=\sum_{k\ {\rm odd},\ 0<k<L}k^{-j}$. Inversion permutes the odd residue classes modulo $2^t$. There are an odd number of complete blocks of length $2^t$ in this sum, so $v_2(H_2)=t-1$. Indeed, the sum of the first $b=2^{t-1}$ odd squares is $b(4b^2-1)/3$, of valuation $t-1$. Pairing $k$ with $L-k$ gives
+\[
+ 2H_1=L\sum_k [k(L-k)]^{-1}\equiv-LH_2\pmod {2^{2t}}.
+\]
+Hence $v_2(H_1)=2t-2$. The quadratic coefficient in the product is $(H_1^2-H_2)/2$, of valuation at least $t-2$, since $4t-4\ge t-1$ for $t\ge1$. All higher coefficients are 2-adic integers. The linear term has valuation $\lambda+2t-2$, strictly less than the bounds $2\lambda+t-2$ and $3\lambda$ on the other terms. This proves (1) for either sign of $a$.
+
+Put $N=2^r$, assume $R>0$, and write $u=v_2(R)$, $K=3r+u-2$. The estimates for unit coordinates in Theorem~\ref{scale} give divisibility by $2^{K+1}$. For a remaining tuple, denote the product of its squared factors by $A$, and denote quantities at half scale by primes. In the decomposition
+\[
+ DA-D'A'=D(A-A')+(D-D')A',
+\]
+the sum of the first part over each orbit has valuation at least $K+1$. Indeed each signed binomial ratio $q\equiv\pm1\pmod{2^{r+2t-2}}$ satisfies $q^2\equiv1\pmod{2^{r+2t-1}}$. This extra factor of two persists under the orbit argument for squared products in Theorem~\ref{scale}.
+
+Consider the second part. The previous end-weight bound is $v_2(D-D')\ge r+u+2t-2$. When at least two coordinates are positive, both are less than $N$ and their valuations are less than $r$. One supplies $2(r-t)$ in $A'$ and another supplies at least two more. Such terms vanish modulo $2^{K+1}$. The unshifted tuple with one coordinate equal to $N$ also has zero difference, as both end weights are one.
+
+For exactly one positive even coordinate $i<N$, let $L=N-i$ and $t=v_2(i)=v_2(L)<r$. In the unshifted case the end weight is $\prod_{k=1}^L(1+RN/k)$; in the shifted case it is $\prod_{k=1}^{L-1}(1-RN/k)$. In the quotient $D/D'$ the factors with even $k$ cancel, leaving precisely the product in (1), with $a=\pm RN$. The smaller end weight $D'$ is odd. For the first binomial this follows because adding $RN/2$ and $L/2<N/2$ has no binary carries. For the second, the last $r-1$ binary digits of $RN/2-1$ are ones. These parity assertions also follow by expanding $(1+x)^b$ over the field of two elements.
+
+The product $A'$ has valuation exactly $2(r-t)$. After removing the factor $N/i$ from its unsquared binomial, the remaining factor is either $\binom{N/2-1}{i/2-1}$ or $\binom{N/2+i/2-1}{i/2-1}$, both odd by the same binary criterion. Formula (1) thus gives $v_2((D-D')A')=K$. There are $R(N/2-1)$ such tuples. Their sum is an odd multiple of $2^K$ if $R$ is odd and vanishes modulo $2^{K+1}$ if $R$ is even.
+
+The all-zero tuple has $L=N$ and $A'=1$. For even $R$, (1) applies at $t=r$ since $v_2(RN)>r$. Its smaller end weight is odd for both shifts: in the unshifted case $RN/2$ and $N/2$ have disjoint binary digits since $R$ is even. The shifted parity again follows from the last $r-1$ digits of $RN/2-1$. The contribution has valuation exactly $K$. For odd $R$ the unshifted Jacobsthal exponent gains at least one through the extra factor of two in $R+1$; the shifted one gains the same through $R-1$. The shifted $R=1$ endpoint is equal at both scales. Thus the all-zero contribution vanishes modulo $2^{K+1}$ in the odd case. Combining the two parities proves the equality for $R>0$. The polynomial-continuity argument of Theorem~\ref{scale}, applied to precision $K+1$, extends it to every negative integer row.\hfill$\square$
+
+\section*{Varying the row on four diagonals}
+Dabish [3] previously proved the positive diagonal claims of A364116 and A364117 for the stated valid prime ranges, and identified the counterexample at $p=3$ in A364116. We give a common argument for positive and reciprocal diagonals and determine the first nonzero correction for all powers of $3$.
+
+\begin{theorem}\label{main}
+For a prime $p\ge5$, integers $k\ge1$, $R\ne0$ and $s\ge0$, put $M=p^{3+v_p(R)}$. Then
+\[
+ T_R(p^k)\equiv 1+2R,\qquad
+ T_R(p^k-1)\equiv 1,\qquad
+ T_R((p-1)p^s)\equiv 1\pmod M .
+\]
+For $p=3$ and every $k\ge1$, one also has
+$T_{\pm N}(N-1)\equiv1$ and $T_{\pm N}(N)\equiv1\pm11N\pmod{27N}$, where $N=3^k$.
+\end{theorem}
+
+\noindent In particular, for $p\ge5$ and $k\ge1$,
+\begin{align*}
+ D(p^k)&\equiv 2p^k+1 &&\pmod{p^{k+3}},\\
+ D(p^k-p^{k-1})&\equiv1 &&\pmod{p^{k+2}},\\
+ E(p)&\equiv 2p+3 &&\pmod{p^3},\\
+ E(p^k-1)&\equiv1 &&\pmod{p^{k+3}}.
+\end{align*}
+Here the second line uses $s=k-1$. The first conjecture for $D$ includes $p=3$, where direct evaluation gives $D(3)=5623\equiv34\pmod{81}$ instead of $7$. For every $N=3^k$, the difference $D(N)-(1+2N)$ is divisible by $9N$ and fails divisibility by $27N$.
+
+For the reciprocal array, let $\widetilde D(n)=(-1)^nT_{-n}(n)$ and $\widetilde E(n)=(-1)^nT_{-n-1}(n)$. Substitution $x\mapsto -x$ in the generating function identifies these with A364301 and A364302. For odd $p$, the two unshifted residues above become $2p^k-1$ for $\widetilde D(p^k)$ and $2p+1$ for $\widetilde E(p)$, at the stated primes $p\ge5$. Both shifted residues stay $1$, for the same moduli and prime ranges. The additional case $p=2$ in A364301's assertion about $\widetilde D(p-1)$ follows from $\widetilde D(1)=1$.
+
+\subsection*{Proof of the diagonal congruences}
+For $p\ge5$, telescope Theorem~\ref{scale} at fixed $R$. At $p^k$, this reaches $T_R(1)=1+2R$. At $p^k-1$ it reaches $T_R(0)=1$. At $(p-1)p^s$, first descend to $p-1$ and then use the shifted comparison at $N=p$. Every step preserves the required modulus $p^{3+v_p(R)}$.
+
+There is a stronger explicit description at $p=2,3$. When descending from $p^k$ to $p$, every nontrivial step has level at least two and so preserves the values modulo $p^{6+v_p(R)-e_p}$. The same holds from $p^k-1$ to $p-1$. We need only compute three low-degree polynomials in $R$. The expansion
+\[
+ P_n(1+2y)=\sum_{i=0}^n \binom{n}{i}\binom{n+i}{i}y^i
+\]
+follows from Rodrigues' formula. Under $y=x/(1-x)$, the coefficient $[x^n](1-x)^{-1}y^i$ equals $\binom ni$. Substituting $n=1,2,3$ gives
+\begin{align*}
+ T_R(1)&=1+2R,\\
+ T_R(2)&=1+18R^2,\\
+ T_R(3)&=1+146R-288R^2+288R^3.
+\end{align*}
+These identities hold for every integer $R$ by the generalized binomial theorem (equivalently, by polynomial continuation from nonnegative integers). Thus for every $k\ge1$ and every nonzero integer $R$ one obtains
+\[
+\begin{array}{c|c|l}
+n&\text{modulus}& T_R(n)\text{ modulo this modulus}\\ \hline
+2^k & 2^{4+v_2(R)} & 1+18R^2\\
+2^k-1 & 2^{4+v_2(R)} & 1+2R\\
+3^k & 3^{5+v_3(R)} & 1+146R-288R^2+288R^3\\
+3^k-1 & 3^{5+v_3(R)} & 1+18R^2 .
+\end{array}
+\]
+When $3\mid R$, the cubic in the third line is congruent to $1+11R$ modulo $3^{3+v_3(R)}$: the linear coefficient difference is $135=5\cdot27$, and $9\mid288$. The last line similarly reduces to $1$ modulo the same modulus. Substituting $R=\pm3^k$ proves the exceptional assertions. In particular, $v_3(D(3^k)-1-2\cdot3^k)=k+2$ for every $k\ge1$.\hfill$\square$
+
+\section*{Sources}
+[1] Armin Straub, \emph{Multivariate Ap\'ery numbers and supercongruences of rational functions}, Algebra \& Number Theory 8 (2014), 1985--2008. Lemma 5.1 (Jacobsthal) and Section 5 (reciprocal-square sums). \url{https://arxiv.org/abs/1401.0854}
+
+\smallskip\noindent
+[2] Peter Bala, OEIS \href{https://oeis.org/A364113}{A364113}, \href{https://oeis.org/A364116}{A364116}, \href{https://oeis.org/A364298}{A364298}, \href{https://oeis.org/A364117}{A364117}, \href{https://oeis.org/A364301}{A364301}, and \href{https://oeis.org/A364302}{A364302}, July 2023. The full fixed-row problem is listed at \url{https://lefttosolve.com/p/oeis-a364113}.
+\smallskip\noindent
+[3] Dominic A. Dabish, \emph{Both supercongruences for every row of Bala's Legendre array}, public note, 27 November 2026. Its signed and unsigned end weights and the separate diagonal results are linked from \href{https://github.com/DomTheDeveloper/math/issues/127}{the author's dated progress record} and \href{https://github.com/lefttosolve2/open-math-agents/pull/5015}{Left to Solve statement PR 5015}. The positive-row result for $p\ge5$ is also recorded there. The proofs in this note are mathematical arguments with numerical cross-checks. They have not been compiled as a Lean proof.
+\end{document}

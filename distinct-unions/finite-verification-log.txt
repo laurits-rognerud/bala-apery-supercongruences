@@ -1,0 +1,11 @@
+2 link vertices: 2 graph classes
+3 link vertices: 4 graph classes
+4 link vertices: 11 graph classes
+5 link vertices: 34 graph classes
+6 link vertices: 156 graph classes
+7 link vertices: 1044 graph classes
+8 link vertices: 12346 graph classes
+n=9, optimum=30, eligible=10845, clique nodes=12723
+9 link vertices: 274668 graph classes
+n=10, optimum=39, eligible=268407, clique nodes=352394
+n=11, optimum=48, branches=11553129, ten-vertex candidates tested=22699
