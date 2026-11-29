@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z_{(p)}}
+\newcommand{\dd}{\displaystyle}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\pagestyle{myheadings}\markright{Research note \hfill Prime-level Ap\'ery defects\quad}
+\begin{document}
+\begin{center}
+{\Large The prime-level Ap\'ery defect}\\[4pt]
+Research note \(\cdot\) Unrefereed
+\end{center}
+Let \(A_s(n)=\sum_{k=0}^n\bin nk^2\bin{n+k}k^s\), \(A=A_2\), \(B=A_1\).
+Set \(V(n)=(A(n),A(n-1),B(n),B(n-1))\) and \(w=(-7,1,-5/2,5/2)\).
+Write \(H=\sum_{i=1}^{p-1}1/i\). We prove from identity (1) of the adjacent-defects note that
+\[
+ V(p)-V(1)\equiv
+ \begin{cases}-2pH\,w & (p\ge7),\\
+ 1750\,w &(p=5)
+ \end{cases}
+ \pmod {p^5}.
+\]
+The first scalar fails at \(5\). All rational congruences are in \(\Z\), the rationals whose denominators are prime to \(p\). Thus \(O(p^j)\) means an element of \(p^j\Z\).
+
+\paragraph{Specializing the exact identity.}
+For a row of the table take \(f(x)=(1-x)^2(1+x)^s\), \(g(x)=x^2 Z(x)\) and \(D(x)=\left(\begin{smallmatrix} f(x)&g(x)\\0&1\end{smallmatrix}\right)\).
+Let \(a,b\) be the top row of the product of \(D(p/i)\) for \(1\le i<p\), in increasing order.
+At \(r=1\), identity (1) has a single term: \(Q=j=x=1\), \(J=p\), \(P_1=1\).
+As \(f(1)=0\), each coordinate difference is exactly
+\[
+                    \Delta=(a-1)g(1)+b. \tag{1a}
+\]
+Indeed the final factor \(D(1)\) gives top-right entry \(a g(1)+b\), while the product at level one consists solely of \(D(1)\). The additive constants in the row representations cancel.
+\[
+\begin{array}{c|cccc}
+\text{coordinate}&s&Z(x)&z=Z(0)&g(1)\\ \hline
+ A(n)&2&(1+x)^2&1&4\\
+ A(n-1)&2&(1-x)^2&1&0\\
+ B(n)&1&1+x&1&2\\
+ B(n-1)&1&-3+2x&-3&-1
+\end{array}
+\]
+
+\paragraph{Harmonic sums for \(p\ge7\).}
+Write \(h_j=\sum_{i=1}^{p-1} i^{-j}\), so \(h_1=H\).
+Use \(H_{uv}=\sum_{i<k} i^{-u}k^{-v}\) and \(H_{112}=\sum_{i<j<k}1/(ijk^2)\); all indices lie between \(1\) and \(p-1\).
+Let \(e_m(t)\) denote the elementary symmetric sum of degree \(m\) in \(1,1/2,\ldots,1/t\); put \(e_0(t)=1\) and \(e_m=e_m(p-1)\).
+The nonzero residues form a cyclic group, so \(h_j\equiv0\bmod p\) for \(1\le j\le4<p-1\).
+Replacing \(i\) by \(p-i\) in \(h_3,h_1\), and expanding the unit denominators by the finite geometric or binomial formula, gives
+\[
+ 2h_3\equiv-3p h_4\pmod {p^2},\qquad
+ 2H\equiv-p h_2-p^2h_3-p^3h_4\pmod {p^4}.
+\]
+Thus \(h_3,H\in p^2\Z\) and \(p h_2\equiv-2H\bmod p^4\).
+Reversing a pair gives \(H_{13}\equiv H_{31}\bmod p\), so
+\(2H_{13}\equiv Hh_3-h_4\equiv0\bmod p\).
+Also \(2H_{22}=h_2^2-h_4\equiv0\bmod p\).
+Newton's formulas give \(2e_2=H^2-h_2\) and \(6e_3=H^3-3Hh_2+2h_3\), hence \(e_3\in p^2\Z\).
+
+\newpage
+\paragraph{Two ordered sums.}
+For \(m,n\ge1\), let \(C_m(n)\) sum \(1/(a_1\cdots a_m)\) over ordered positive integers with \(a_1+\cdots+a_m=n\).
+Then
+\[
+ nC_m(n)=m!\,e_{m-1}(n-1).
+\]
+Indeed \(C_1(n)=1/n\); multiplying by \(n=\sum a_i\) and canceling one factor gives \(m\sum_{t<n}C_{m-1}(t)\) for \(m\ge2\), with positive \(t\). Induction uses \(\sum_{t<n}e_{m-2}(t-1)/t=e_{m-1}(n-1)\).
+
+Group the compositions by their total \(n<p\). We find
+\[
+ 6H_{112}=\sum_{a+b+c<p}\frac1{abc(a+b+c)}
+ \equiv-C_4(p)=-24e_3/p\equiv0\pmod p,
+\]
+since the complementary part \(p-a-b-c\) is congruent to \(-(a+b+c)\).
+Likewise \(2H_{12}=\sum_{a+b<p}1/[ab(a+b)]\). Writing \(c=p-a-b\) and expanding \(1/(p-c)\equiv-1/c-p/c^2\bmod p^2\) yields
+\[
+ 2H_{12}\equiv-C_3(p)-pT\pmod {p^2},\qquad
+ T=\sum_{a+b+c=p}\frac1{abc^2}
+ \equiv\sum_{n<p}\frac{C_2(n)}{n^2}=2H_{13}\equiv0\pmod p .
+\]
+Consequently \(2H_{12}\equiv-6e_2/p=3(h_2-H^2)/p\equiv-6H/p^2\bmod p^2\).
+Division by \(p\) here uses the preceding congruence for \(p h_2\) modulo \(p^4\).
+
+\paragraph{Expanding the two entries at level \(r=1\).}
+Exactly \(\prod_{i<p}(1-p/i)=1\), by reversing the \(p-1\) numerator factors. Its difference from the plus product retains only odd degrees, so
+\[
+ \prod_{i<p}(1+p/i)=1+2pH+2p^3e_3+O(p^5)
+                    \equiv 1+2pH\pmod {p^5}.
+\]
+Thus \(a\equiv 1+2spH\bmod p^5\); the square of \(pH\) is in \(p^6\Z\).
+Write \(Z(x)=z+z_1x+z_2x^2\) and \(f(x)=1+\beta x+\gamma x^2+O(x^3)\), with \(\beta=s-2\). In \(b=\sum_{k<p}g(p/k)\prod_{i<k}f(p/i)\), multiply out the marked factor of order two and retain total degrees two through four:
+\begin{align*}
+ b={}&zp^2h_2+p^3(z_1h_3+z\beta H_{12})\\
+ &+p^4(z_2h_4+\beta z_1 H_{13}+\gamma z H_{22}+\beta^2 z H_{112})+O(p^5).
+\end{align*}
+All denominators come from indices \(<p\), so each omitted monomial is individually in \(p^5\Z\). Every degree-four sum vanishes modulo \(p\); \(h_3\) vanishes modulo \(p^2\).
+Substitution gives \(b\equiv-(2+3\beta)zpH\bmod p^5\).
+By (1a), the four multipliers of \(pH\) are \(2s g(1)-(2+3\beta)z\), namely \(14,-2,5,-5\). This proves the stated vector formula at every prime \(p\ge7\).
+
+\newpage
+\paragraph{The exceptional prime.}
+At \(p=5\), \(h_4\equiv4\bmod5\), so the degree-four terms cannot be discarded by the argument above. Multiplying the four matrices at \(i=1,2,3,4\) gives the following residues modulo \(3125\). They can be reproduced by starting at \((a,b)=(1,0)\) and at each step replacing it by
+\((a f(5/i),\, b+a g(5/i))\), using the old value of \(a\) in both entries.
+\[
+\begin{array}{l|rrr}
+ &a&b&(a-1)g(1)+b\\\hline
+ A(5)&251&2375&250\\
+ A(4)&251&1750&1750\\
+ B(5)&126&1625&1875\\
+ B(4)&126&1375&1250
+\end{array}
+\]
+Thus the defect is \(1750w\bmod3125\). In contrast \(H=25/12\) and \(-10H=-125/6\equiv500\bmod3125\).
+The difference between the actual and proposed vectors is \((625,1250,0,0)\bmod3125\).
+In particular the second coordinate alone disproves the requested formula for all primes \(p\ge5\). The common direction \(w\) still holds at \(5\).
+
+\paragraph{Published cross-checks.}
+All harmonic congruences needed above were derived in the text. The following numbered results provide independent references for their reductions.
+\begin{itemize}
+\item Z.-H. Sun, \emph{Congruences concerning Bernoulli numbers and Bernoulli polynomials}, Discrete Appl. Math. 105 (2000), 193--223, Theorem 5.1 and Corollary 5.1 (single sums). R. Tauraso, \emph{More congruences for central binomial coefficients}, J. Number Theory 130 (2010), 2639--2649, Theorem 2.1 (the relation between \(h_2\) and \(H\)).
+\item Kh. Hessami Pilehrood and T. Hessami Pilehrood, \emph{Congruences arising from Ap\'ery-type series for zeta values}, Adv. Appl. Math. 49 (2012), Lemma 3, equation (20), gives in particular \(H_{12}\equiv-3H/p^2\bmod p^2\) for \(p\ge7\). \href{https://arxiv.org/pdf/1108.1893}{Full text}.
+\item M. E. Hoffman, \emph{Quasi-symmetric functions and mod \(p\) multiple harmonic sums}, Kyushu J. Math. 69 (2015), 345--366, Theorems 4.5 and 4.6 and the weight-four conclusion at the start of \S7. Passing from weak to strict inequalities by separating ties preserves total weight. \href{https://doi.org/10.2206/kyushujm.69.345}{Published version}.
+\end{itemize}
+\paragraph{Verification and scope.}
+The companion script \texttt{check\_prime\_level.py} checks the intermediate identities and congruences on every prime from 5 through 50 in its stated range, and compares (1a) with independent integer binomial sums. At 5 it checks the counterexample explicitly. The corrected piecewise statement has no identified proof gap. This private draft has not been refereed.
+\end{document}

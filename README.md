@@ -15,7 +15,7 @@ Each of Bala's twelve expressions has gradient orthogonal to (−7, 1, −5/2, 5
 - u(p^r) ≡ u(p^(r−1)) (mod p^(3r+3)) for r ≥ 2, and
 - u(p) ≡ u(1) (mod p⁵).
 
-The p⁵ statement uses the prime-level formula in Dabish's note (see Dependencies).
+The p⁵ statement is proved in a separate three-page note, `prime_level.pdf`, directly from the same identity. That note also treats p = 5, where the scalar differs from the general formula but the defect is still a multiple of the same vector.
 
 | # | Linear combination | OEIS | Nonlinear companion | OEIS |
 |---|---|---|---|---|
@@ -35,15 +35,18 @@ The proof and its checks are in `legendre-and-apery/`:
 - `apery_adjacent_defects.pdf`, `.tex`: the five-page proof.
 - `check_apery_defects.py`: the note's checker. It tests 50 prime-power levels, the four defect components, all twelve combinations, and the exceptional case p = 5, r = 2 from exact binomial sums.
 - `check_vector.py`: the four-coordinate defect check for primes up to 31 at r = 2 and 3.
+- `prime_level.pdf`, `.tex`: the prime-level (mod p⁵) argument, including the exceptional case p = 5.
+- `check_prime_level.py`: tests every intermediate claim of the prime-level note and all four coordinates for every prime from 5 to 47.
 - `independent_check.py`: a separate check, written independently of the note. It tests Theorem 1 and all twelve combinations in exact arithmetic for p = 5 to 23, including r = 3 and 4 where feasible. It also tests the note's matrix-product table, its exact identity (1) and Lemma 1, and confirms that none of the combinations holds modulo p^(3r+4), so the precision is exact.
 
-All three scripts use only the Python standard library and pass:
+All four scripts use only the Python standard library and pass:
 
 ```sh
 cd legendre-and-apery
 python3 check_apery_defects.py
 python3 check_vector.py
 python3 independent_check.py
+python3 check_prime_level.py
 ```
 
 ## What the checks do and do not show
@@ -52,8 +55,8 @@ They show that the theorem and every stated intermediate formula that could be t
 
 ## Dependencies
 
-- A. Straub, *Multivariate Apéry numbers and supercongruences of rational functions*, Algebra & Number Theory 8 (2014), for V(p^(r−1)) ≡ V(1) mod p³.
-- D. A. Dabish, *Universal prime-level Legendre-row defect*, public note, 27 November 2026, for the prime-level formula behind the mod p⁵ statements. This note is itself unrefereed.
+- A. Straub, *Multivariate Apéry numbers and supercongruences of rational functions*, Algebra & Number Theory 8 (2014), for V(p^(r−1)) ≡ V(1) mod p³. The shifted sequences are covered explicitly: A(n−1) after Theorem 1.2 and B(n), B(n−1) in Example 3.4 (arXiv:1401.0854v2, pp. 3 and 7–8).
+- Releases up to v1.2 relied on D. A. Dabish, *Universal prime-level Legendre-row defect* (public note, 27 November 2026), for the mod p⁵ statements. From v1.3, `prime_level.pdf` proves them directly, so that note is no longer needed.
 
 ## Credits
 
